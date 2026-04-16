@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Pagrindinis{% endblock %}
+
+{% block content %}
+    <h2>Sveiki atvykę į bioinformatinę sekų analizės sistemą</h2>
+    <p>
+        Ši Django aplikacija leis vartotojui įvesti biologines sekas,
+        atlikti bazinę sekų analizę ir vykdyti Needleman–Wunsch globalų lygiavimą.
+    </p>
+
+    <p>
+        Vėliau čia bus galima:
+    </p>
+    <ul>
+        <li>įvesti dvi sekas,</li>
+        <li>pasirinkti sekos tipą,</li>
+        <li>apskaičiuoti bazinius sekų rodiklius,</li>
+        <li>paleisti lygiavimo algoritmą,</li>
+        <li>išsaugoti rezultatus ir peržiūrėti istoriją.</li>
+    </ul>
+{% endblock %}
