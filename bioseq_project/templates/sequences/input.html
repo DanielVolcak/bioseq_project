@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Sekų įvedimas{% endblock %}
+
+{% block content %}
+    <h2>Sekų įvedimas</h2>
+
+    <p>
+        Įveskite dvi biologines sekas ir pasirinkite lygiavimo parametrus.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Vykdyti analizę</button>
+    </form>
+
+    {% if success_message %}
+        <hr>
+        <h3>{{ success_message }}</h3>
+        <p><strong>Sekos tipas:</strong> {{ selected_type }}</p>
+        <p><strong>Išvalyta pirma seka:</strong> {{ cleaned_sequence_1 }}</p>
+        <p><strong>Išvalyta antra seka:</strong> {{ cleaned_sequence_2 }}</p>
+    {% endif %}
+{% endblock %}
