@@ -1,0 +1,2 @@
+# Matches config/settings.py (django-admin startproject Django 6.0.x)
+Django>=6.0,<7
