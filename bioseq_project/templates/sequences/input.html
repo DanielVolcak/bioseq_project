@@ -6,7 +6,7 @@
     <h2>Sekų įvedimas</h2>
 
     <p>
-        Įveskite dvi biologines sekas ir pasirinkite lygiavimo parametrus.
+        Įveskite dvi biologines sekas ir pasirinkite sekos tipą.
     </p>
 
     <form method="post">
@@ -18,8 +18,23 @@
     {% if success_message %}
         <hr>
         <h3>{{ success_message }}</h3>
+
         <p><strong>Sekos tipas:</strong> {{ selected_type }}</p>
-        <p><strong>Išvalyta pirma seka:</strong> {{ cleaned_sequence_1 }}</p>
-        <p><strong>Išvalyta antra seka:</strong> {{ cleaned_sequence_2 }}</p>
+
+        <h3>Pirma seka</h3>
+        <p><strong>Išvalyta seka:</strong> {{ cleaned_sequence_1 }}</p>
+        <p><strong>Ilgis:</strong> {{ analysis_1.length }}</p>
+        <p><strong>Simbolių dažniai:</strong> {{ analysis_1.frequencies }}</p>
+        {% if analysis_1.gc_content is not None %}
+            <p><strong>GC procentas:</strong> {{ analysis_1.gc_content }}%</p>
+        {% endif %}
+
+        <h3>Antra seka</h3>
+        <p><strong>Išvalyta seka:</strong> {{ cleaned_sequence_2 }}</p>
+        <p><strong>Ilgis:</strong> {{ analysis_2.length }}</p>
+        <p><strong>Simbolių dažniai:</strong> {{ analysis_2.frequencies }}</p>
+        {% if analysis_2.gc_content is not None %}
+            <p><strong>GC procentas:</strong> {{ analysis_2.gc_content }}%</p>
+        {% endif %}
     {% endif %}
 {% endblock %}
