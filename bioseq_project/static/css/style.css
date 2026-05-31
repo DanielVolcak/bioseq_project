@@ -242,3 +242,54 @@ hr {
     }
 }
 
+.result-box ul,
+.result-box ol {
+    line-height: 1.7;
+    padding-left: 1.35rem;
+}
+
+.result-box li + li {
+    margin-top: 0.35rem;
+}
+
+.result-box h4 {
+    margin: 0 0 0.5rem 0;
+    color: #1e40af;
+    font-size: 1rem;
+}
+
+.home-step-box {
+    margin-bottom: 0;
+}
+
+.home-note {
+    margin-top: 1rem;
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border-left: 4px solid #2563eb;
+}
+
+.home-steps {
+    margin: 0;
+}
+
+.home-limit-note {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.home-cta-box {
+    text-align: center;
+}
+
+.home-cta-box .primary-button {
+    display: inline-block;
+    margin-top: 0.5rem;
+}
+
+.page-header .primary-button {
+    display: inline-block;
+    margin-top: 0.75rem;
+}
+

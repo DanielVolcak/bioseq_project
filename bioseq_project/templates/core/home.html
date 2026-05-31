@@ -3,20 +3,126 @@
 {% block title %}Pagrindinis{% endblock %}
 
 {% block content %}
-    <h2>Sveiki atvykę į bioinformatinę sekų analizės sistemą</h2>
+<div class="page-header">
+    <h2>Bioinformatinė sekų analizės ir lygiavimo sistema</h2>
     <p>
-        Ši Django aplikacija leis vartotojui įvesti biologines sekas,
-        atlikti bazinę sekų analizę ir vykdyti Needleman–Wunsch globalų lygiavimą.
+        <strong>BioSeq Project</strong> — tai žiniatinklio aplikacija, skirta biologinių sekų
+        tikrinimui, bazinei statistikai ir <strong>globaliam sekų lygiavimui</strong> naudojant
+        klasikinį <strong>Needleman–Wunsch (NW)</strong> algoritmą. Sistema leidžia greitai
+        palyginti dvi DNR, RNR arba baltymų sekas ir vizualiai įvertinti jų panašumą.
+    </p>
+    <a href="{% url 'sequence_input' %}" class="primary-button">Pradėti analizę</a>
+</div>
+
+<div class="results-grid">
+    <div class="result-box">
+        <h3>Kokią problemą sprendžia NW?</h3>
+        <p>
+            Dvi biologinės sekos retai būna identiškos: įvyksta mutacijos, įterpimai, ištrynimai.
+            Lygiavimas atsako į klausimą: <em>kaip geriausiai „uždėti“ vieną seką ant kitos</em>,
+            kad bendras balas (score) būtų didžiausias.
+        </p>
+        <p>
+            <strong>Globalus lygiavimas</strong> reiškia, kad lyginamos <strong>visos</strong>
+            abi sekos nuo pradžios iki pabaigos — tinka pilno geno ar baltymo fragmentų
+            palyginimui, kai sekos ilgiai panašūs.
+        </p>
+    </div>
+
+    <div class="result-box">
+        <h3>Ką galite atlikti sistemoje?</h3>
+        <ul>
+            <li>Įvesti dvi sekas ir pasirinkti tipą (DNR / RNR / baltymas)</li>
+            <li>Automatiškai išvalyti ir patikrinti simbolius pagal tipą</li>
+            <li>Gauti ilgį, simbolių dažnius ir GC % (DNR/RNR)</li>
+            <li>Vykdyti Needleman–Wunsch lygiavimą su pasirenkamais balais</li>
+            <li>Matyti sulygiuotas sekas, galutinį score ir score matricą su traceback keliu</li>
+        </ul>
+    </div>
+</div>
+
+<div class="result-box">
+    <h3>Needleman–Wunsch algoritmas — esmė</h3>
+    <p>
+        Algoritmą 1970 m. pasiūlė Saulis Needleman ir Christianas Wunschas. Jis remiasi
+        <strong>dinaminio programavimo</strong> idėja: optimalus sprendimas sudaromas iš
+        optimalių mažesnių subproblemų.
     </p>
 
-    <p>
-        Vėliau čia bus galima:
+    <div class="results-grid">
+        <div class="result-box home-step-box">
+            <h4>1. Score matrica</h4>
+            <p>
+                Sudaroma lentelė, kurios eilutės atitinka pirmą seką, stulpeliai — antrą.
+                Kiekvienas langelis saugo geriausią įmanomą balą iki tos pozicijos.
+            </p>
+        </div>
+        <div class="result-box home-step-box">
+            <h4>2. Užpildymas</h4>
+            <p>
+                Kiekvienam langeliui renkama didžiausia reikšmė iš trijų krypčių:
+                <strong>diagonal</strong> (sutapimas / nesutapimas),
+                <strong>up</strong> (tarpas pirmajoje sekoje),
+                <strong>left</strong> (tarpas antroje sekoje).
+            </p>
+        </div>
+        <div class="result-box home-step-box">
+            <h4>3. Traceback</h4>
+            <p>
+                Nuo matricos kampo einama atgal optimaliu keliu ir atkuriamos
+                sulygiuotos sekos su simboliais <code>-</code> (gaps), kur reikia.
+            </p>
+        </div>
+    </div>
+
+    <p class="home-note">
+        <strong>Scoring parametrai sistemoje:</strong>
+        <em>match score</em> — taškas už sutampančius simbolius;
+        <em>mismatch penalty</em> — bauda už nesutapimą;
+        <em>gap penalty</em> — bauda už tarpą. Kuo didesnė bauda, tuo algoritmas labiau
+        vengia klaidų ir tarpų.
     </p>
-    <ul>
-        <li>įvesti dvi sekas,</li>
-        <li>pasirinkti sekos tipą,</li>
-        <li>apskaičiuoti bazinius sekų rodiklius,</li>
-        <li>paleisti lygiavimo algoritmą,</li>
-        <li>išsaugoti rezultatus ir peržiūrėti istoriją.</li>
-    </ul>
+</div>
+
+<div class="result-box">
+    <h3>Kaip naudotis (3 žingsniai)</h3>
+    <ol class="home-steps">
+        <li>Eikite į skiltį <strong>„Nauja analizė“</strong> ir įveskite dvi sekas.</li>
+        <li>Pasirinkite sekos tipą ir, jei reikia, pakoreguokite match / mismatch / gap vertes.</li>
+        <li>Pateikite formą — sistema parodys analizę, lygiavimo rezultatą ir (trumpoms sekoms) score matricą su paryškintu traceback keliu.</li>
+    </ol>
+    <p class="warning-text home-limit-note">
+        Dėl našumo pilna score matrica rodoma tik tada, kai abi sekos ne ilgesnės nei 30 simbolių.
+        Ilgesnėms sekoms vis tiek skaičiuojamas lygiavimas ir galutinis balas.
+    </p>
+</div>
+
+<div class="results-grid">
+    <div class="result-box">
+        <h3>Technologijos</h3>
+        <ul>
+            <li>Python ir Django — serverio logika ir šablonai</li>
+            <li>Modulinė architektūra (<code>sequences</code>, <code>alignment</code>, <code>core</code>)</li>
+            <li>HTML/CSS — rezultatų ir matricos atvaizdavimas naršyklėje</li>
+        </ul>
+    </div>
+
+    <div class="result-box">
+        <h3>Ateities kryptys</h3>
+        <p>
+            Galima plėsti sistemą FASTA failų įkėlimu, rezultatų saugojimu duomenų bazėje,
+            analizės istorija ir papildomais algoritmais — pvz., <strong>Smith–Waterman</strong>
+            lokaliu lygiavimu, kai svarbios tik panašios sekų atkapos.
+        </p>
+    </div>
+</div>
+
+<div class="result-box home-cta-box">
+    <h3>Pradėkite nuo savo sekų</h3>
+    <p>
+        Įveskite dvi sekas, pasirinkite tipą ir paleiskite Needleman–Wunsch analizę —
+        rezultatai bus parodyti iš karto, be papildomos programinės įrangos.
+    </p>
+    <a href="{% url 'sequence_input' %}" class="primary-button">Eiti į sekų įvedimą</a>
+</div>
 {% endblock %}
