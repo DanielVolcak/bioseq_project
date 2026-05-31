@@ -6,7 +6,7 @@
     <h2>Sekų įvedimas</h2>
 
     <p>
-        Įveskite dvi biologines sekas ir pasirinkite sekos tipą.
+        Įveskite dvi biologines sekas ir pasirinkite lygiavimo parametrus.
     </p>
 
     <form method="post">
@@ -16,25 +16,72 @@
     </form>
 
     {% if success_message %}
-        <hr>
-        <h3>{{ success_message }}</h3>
+        <div class="result-box">
+            <h3>{{ success_message }}</h3>
 
-        <p><strong>Sekos tipas:</strong> {{ selected_type }}</p>
+            <p><strong>Sekos tipas:</strong> {{ selected_type }}</p>
+            <p><strong>Match score:</strong> {{ match_score }}</p>
+            <p><strong>Mismatch penalty:</strong> {{ mismatch_penalty }}</p>
+            <p><strong>Gap penalty:</strong> {{ gap_penalty }}</p>
+        </div>
 
-        <h3>Pirma seka</h3>
-        <p><strong>Išvalyta seka:</strong> {{ cleaned_sequence_1 }}</p>
-        <p><strong>Ilgis:</strong> {{ analysis_1.length }}</p>
-        <p><strong>Simbolių dažniai:</strong> {{ analysis_1.frequencies }}</p>
-        {% if analysis_1.gc_content is not None %}
-            <p><strong>GC procentas:</strong> {{ analysis_1.gc_content }}%</p>
-        {% endif %}
+        <div class="result-box">
+            <h3>Pirma seka</h3>
+            <p><strong>Išvalyta seka:</strong></p>
+            <div class="sequence-block">{{ cleaned_sequence_1 }}</div>
+            <p><strong>Ilgis:</strong> {{ analysis_1.length }}</p>
+            <p><strong>Simbolių dažniai:</strong> {{ analysis_1.frequencies }}</p>
+            {% if analysis_1.gc_content is not None %}
+                <p><strong>GC procentas:</strong> {{ analysis_1.gc_content }}%</p>
+            {% endif %}
+        </div>
 
-        <h3>Antra seka</h3>
-        <p><strong>Išvalyta seka:</strong> {{ cleaned_sequence_2 }}</p>
-        <p><strong>Ilgis:</strong> {{ analysis_2.length }}</p>
-        <p><strong>Simbolių dažniai:</strong> {{ analysis_2.frequencies }}</p>
-        {% if analysis_2.gc_content is not None %}
-            <p><strong>GC procentas:</strong> {{ analysis_2.gc_content }}%</p>
+        <div class="result-box">
+            <h3>Antra seka</h3>
+            <p><strong>Išvalyta seka:</strong></p>
+            <div class="sequence-block">{{ cleaned_sequence_2 }}</div>
+            <p><strong>Ilgis:</strong> {{ analysis_2.length }}</p>
+            <p><strong>Simbolių dažniai:</strong> {{ analysis_2.frequencies }}</p>
+            {% if analysis_2.gc_content is not None %}
+                <p><strong>GC procentas:</strong> {{ analysis_2.gc_content }}%</p>
+            {% endif %}
+        </div>
+
+        {% if alignment_result %}
+        <div class="result-box">
+            <h3>Needleman–Wunsch rezultatas</h3>
+    
+            <p><strong>Alignment score:</strong> {{ alignment_result.alignment_score }}</p>
+    
+            <p><strong>Sulygiuota pirma seka:</strong></p>
+            <pre>{{ alignment_result.aligned_seq1 }}</pre>
+    
+            <p><strong>Sulygiuota antra seka:</strong></p>
+            <pre>{{ alignment_result.aligned_seq2 }}</pre>
+        </div>
+    
+        <div class="result-box">
+            <h3>Score matrix</h3>
+    
+            {% if show_matrix %}
+                <div class="matrix-wrapper">
+                    <table class="score-matrix">
+                        {% for row in alignment_result.score_matrix %}
+                            <tr>
+                                {% for cell in row %}
+                                    <td>{{ cell }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            {% else %}
+                <p>
+                    Sekos per ilgos pilnai score matricai parodyti.
+                    Rodomas tik galutinis lygiavimas ir rezultatas.
+                </p>
+            {% endif %}
+        </div>
         {% endif %}
     {% endif %}
 {% endblock %}

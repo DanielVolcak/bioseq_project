@@ -39,7 +39,7 @@ class SequenceInputForm(forms.Form):
         initial = 1
     )
 
-    missmatch_penalty = forms.IntegerField(
+    mismatch_penalty = forms.IntegerField(
         label='Missmatch penalty',
         initial = -1
     )
