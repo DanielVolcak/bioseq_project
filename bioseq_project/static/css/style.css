@@ -89,7 +89,7 @@ button:hover {
 }
 
 .sequence-block {
-    background-color: #f8fafc;
+    background-color: #4d9146;
     border: 1px solid #e2e8f0;
     padding: 12px;
     border-radius: 8px;
@@ -126,4 +126,120 @@ hr {
     border: 1px solid #ccc;
     padding: 6px 10px;
     text-align: center;
+}
+
+.page-header {
+    max-width: 1000px;
+    margin: 30px auto 20px auto;
+    padding: 28px;
+    background: linear-gradient(135deg, #eef6ff, #f8fbff);
+    border-left: 6px solid #2563eb;
+    border-radius: 16px;
+}
+
+.form-card,
+.result-box {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.form-card label {
+    font-weight: 600;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 5px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+.primary-button {
+    padding: 12px 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #1d4ed8;
+}
+
+.success-box {
+    border-left: 6px solid #16a34a;
+}
+
+.parameter-grid,
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.sequence-block,
+.alignment-block {
+    background: #4d9146;
+    padding: 14px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-family: monospace;
+}
+
+.score-badge {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.matrix-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.score-matrix {
+    border-collapse: collapse;
+    min-width: max-content;
+    font-size: 14px;
+}
+
+.score-matrix td {
+    border: 1px solid #e5e7eb;
+    padding: 9px 13px;
+    text-align: center;
+    min-width: 38px;
+}
+
+.score-matrix tr:first-child td,
+.score-matrix td:first-child {
+    background: #eff6ff;
+    font-weight: 700;
+    color: #1e40af;
+}
+
+.warning-text {
+    padding: 14px;
+    background: #fff7ed;
+    color: #9a3412;
+    border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+    .parameter-grid,
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
 }
