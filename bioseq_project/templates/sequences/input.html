@@ -80,10 +80,23 @@
             {% if show_matrix %}
                 <div class="matrix-wrapper">
                     <table class="score-matrix">
-                        {% for row in alignment_result.score_matrix %}
+                        <tr>
+                            <th></th>
+                            {% for char in alignment_result.seq2_chars %}
+                                <th>{{ char }}</th>
+                            {% endfor %}
+                        </tr>
+
+                        {% for row in alignment_result.matrix_display %}
                             <tr>
-                                {% for cell in row %}
-                                    <td>{{ cell }}</td>
+                                <th>{{ row.header }}</th>
+
+                                {% for cell in row.cells %}
+                                    {% if cell.is_traceback %}
+                                        <td class="traceback-cell">{{ cell.value }}</td>
+                                    {% else %}
+                                        <td>{{ cell.value }}</td>
+                                    {% endif %}
                                 {% endfor %}
                             </tr>
                         {% endfor %}
@@ -96,6 +109,8 @@
                 </p>
             {% endif %}
         </div>
+
+          
     {% endif %}
 {% endif %}
 {% endblock %}

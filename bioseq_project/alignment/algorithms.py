@@ -30,6 +30,7 @@ def needleman_wunsch(seq1, seq2, match=1, mismatch=-1, gap=-2):
 
     aligned_seq1 = ""
     aligned_seq2 = ""
+    traceback_path = []
 
     i = len(seq1)
     j = len(seq2)
@@ -44,6 +45,8 @@ def needleman_wunsch(seq1, seq2, match=1, mismatch=-1, gap=-2):
             expected_diagonal = diagonal_score + match
         else:
             expected_diagonal = diagonal_score + mismatch
+
+        traceback_path.append((i, j))
 
         if current_score == expected_diagonal:
             aligned_seq1 = seq1[i - 1] + aligned_seq1
@@ -62,18 +65,23 @@ def needleman_wunsch(seq1, seq2, match=1, mismatch=-1, gap=-2):
             j -= 1
 
     while i > 0:
+        traceback_path.append((i, j))
         aligned_seq1 = seq1[i - 1] + aligned_seq1
         aligned_seq2 = "-" + aligned_seq2
         i -= 1
 
     while j > 0:
+        traceback_path.append((i, j))
         aligned_seq1 = "-" + aligned_seq1
         aligned_seq2 = seq2[j - 1] + aligned_seq2
         j -= 1
 
+    traceback_path.append((0, 0))
+
     return {
-        'score_matrix': score_matrix,
-        'aligned_seq1': aligned_seq1,
-        'aligned_seq2': aligned_seq2,
-        'alignment_score': score_matrix[len(seq1)][len(seq2)],
+        "score_matrix": score_matrix,
+        "aligned_seq1": aligned_seq1,
+        "aligned_seq2": aligned_seq2,
+        "alignment_score": score_matrix[len(seq1)][len(seq2)],
+        "traceback_path": traceback_path,
     }

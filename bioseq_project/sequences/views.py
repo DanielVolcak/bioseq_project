@@ -36,16 +36,39 @@ def sequence_input(request):
                     sequence_2,
                     match=match_score,
                     mismatch=mismatch_penalty,
-                    gap=gap_penalty
-
-                    
+                    gap=gap_penalty,
                 )
                 MAX_SIZE = 30
 
                 show_matrix = (
-                    len(sequence_1) <= MAX_SIZE and
-                    len(sequence_2) <= MAX_SIZE 
+                    len(sequence_1) <= MAX_SIZE
+                    and len(sequence_2) <= MAX_SIZE
                 )
+
+                seq1_chars = ["-"] + list(sequence_1)
+                seq2_chars = ["-"] + list(sequence_2)
+                matrix_display = []
+
+                if show_matrix:
+                    traceback_path = alignment_result["traceback_path"]
+
+                    for i, row in enumerate(alignment_result["score_matrix"]):
+                        display_row = []
+
+                        for j, value in enumerate(row):
+                            display_row.append({
+                                "value": value,
+                                "is_traceback": (i, j) in traceback_path,
+                            })
+
+                        matrix_display.append({
+                            "header": seq1_chars[i],
+                            "cells": display_row,
+                        })
+
+                alignment_result["matrix_display"] = matrix_display
+                alignment_result["seq1_chars"] = seq1_chars
+                alignment_result["seq2_chars"] = seq2_chars
 
                 return render(request, 'sequences/input.html', {
                     'form': form,
@@ -60,7 +83,7 @@ def sequence_input(request):
                     'analysis_2': analysis_2,
                     'alignment_result': alignment_result,
                     'show_matrix': show_matrix,
-                    })
+                })
 
     else:
         form = SequenceInputForm()

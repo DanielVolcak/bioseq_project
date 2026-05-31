@@ -116,18 +116,6 @@ hr {
     border-top: 1px solid #d1d5db;
 }
 
-.score-matrix {
-    border-collapse: collapse;
-    margin-top: 15px;
-    font-size: 14px;
-}
-
-.score-matrix td {
-    border: 1px solid #ccc;
-    padding: 6px 10px;
-    text-align: center;
-}
-
 .page-header {
     max-width: 1000px;
     margin: 30px auto 20px auto;
@@ -213,7 +201,18 @@ hr {
 .score-matrix {
     border-collapse: collapse;
     min-width: max-content;
+    margin-top: 15px;
     font-size: 14px;
+}
+
+.score-matrix th {
+    border: 1px solid #e5e7eb;
+    padding: 9px 13px;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 800;
+    text-align: center;
+    min-width: 38px;
 }
 
 .score-matrix td {
@@ -223,18 +222,17 @@ hr {
     min-width: 38px;
 }
 
-.score-matrix tr:first-child td,
-.score-matrix td:first-child {
-    background: #eff6ff;
-    font-weight: 700;
-    color: #1e40af;
-}
-
 .warning-text {
     padding: 14px;
     background: #fff7ed;
     color: #9a3412;
     border-radius: 10px;
+}
+
+.traceback-cell {
+    background-color: #fff200 !important;
+    font-weight: 800;
+    color: #000000;
 }
 
 @media (max-width: 700px) {
@@ -243,3 +241,4 @@ hr {
         grid-template-columns: 1fr;
     }
 }
+
