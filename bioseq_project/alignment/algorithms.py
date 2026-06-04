@@ -1,14 +1,15 @@
+"""
+Alignment module.
+
+This module implements the Needleman-Wunsch global alignment algorithm.
+"""
+
+
 def needleman_wunsch(seq1, seq2, match=1, mismatch=-1, gap=-2):
     rows = len(seq1) + 1
     cols = len(seq2) + 1
 
-    score_matrix = []
-
-    for i in range(rows):
-        row = []
-        for j in range(cols):
-            row.append(0)
-        score_matrix.append(row)
+    score_matrix = [[0] * cols for _ in range(rows)]
 
     for i in range(1, rows):
         score_matrix[i][0] = score_matrix[i - 1][0] + gap
@@ -37,32 +38,32 @@ def needleman_wunsch(seq1, seq2, match=1, mismatch=-1, gap=-2):
 
     while i > 0 and j > 0:
         current_score = score_matrix[i][j]
-        diagonal_score = score_matrix[i - 1][j - 1]
-        up_score = score_matrix[i - 1][j]
-        left_score = score_matrix[i][j - 1]
+        diagonal_prev = score_matrix[i - 1][j - 1]
+        up_prev = score_matrix[i - 1][j]
+        left_prev = score_matrix[i][j - 1]
 
         if seq1[i - 1] == seq2[j - 1]:
-            expected_diagonal = diagonal_score + match
+            diagonal_score = diagonal_prev + match
         else:
-            expected_diagonal = diagonal_score + mismatch
+            diagonal_score = diagonal_prev + mismatch
 
         traceback_path.append((i, j))
 
-        if current_score == expected_diagonal:
+        if current_score == diagonal_score:
             aligned_seq1 = seq1[i - 1] + aligned_seq1
             aligned_seq2 = seq2[j - 1] + aligned_seq2
             i -= 1
             j -= 1
-
-        elif current_score == up_score + gap:
+        elif current_score == up_prev + gap:
             aligned_seq1 = seq1[i - 1] + aligned_seq1
             aligned_seq2 = "-" + aligned_seq2
             i -= 1
-
-        else:
+        elif current_score == left_prev + gap:
             aligned_seq1 = "-" + aligned_seq1
             aligned_seq2 = seq2[j - 1] + aligned_seq2
             j -= 1
+        else:
+            break
 
     while i > 0:
         traceback_path.append((i, j))
@@ -82,6 +83,6 @@ def needleman_wunsch(seq1, seq2, match=1, mismatch=-1, gap=-2):
         "score_matrix": score_matrix,
         "aligned_seq1": aligned_seq1,
         "aligned_seq2": aligned_seq2,
-        "alignment_score": score_matrix[len(seq1)][len(seq2)],
+        "alignment_score": score_matrix[rows - 1][cols - 1],
         "traceback_path": traceback_path,
     }

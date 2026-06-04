@@ -21,7 +21,7 @@ class SequenceInputForm(forms.Form):
     sequence_2 = forms.CharField(
         label='Antra seka', 
         widget=forms.Textarea(
-            attrs ={
+            attrs={
                 'rows': 5,
                 'placeholder': 'Įveskite antrą seką',
             }
@@ -36,15 +36,15 @@ class SequenceInputForm(forms.Form):
 
     match_score = forms.IntegerField(
         label='Match score',
-        initial = 1
+        initial=1,
     )
 
     mismatch_penalty = forms.IntegerField(
-        label='Missmatch penalty',
-        initial = -1
+        label='Mismatch penalty',
+        initial=-1,
     )
 
     gap_penalty = forms.IntegerField(
         label='Gap penalty',
-        initial = -2
+        initial=-2,
     ) 

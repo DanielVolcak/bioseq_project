@@ -3,26 +3,39 @@
 {% block title %}Apie sistemą{% endblock %}
 
 {% block content %}
+<div class="page-header">
     <h2>Apie projektą</h2>
     <p>
-        Tai kursinio darbo projektas, skirtas biologinių sekų analizei naudojant Django karkasą.
+        Tai kursinio darbo projektas — bioinformatinė žiniatinklio sistema biologinių sekų
+        analizei ir globaliam lygiavimui, sukurta naudojant Django karkasą.
     </p>
+</div>
 
+<div class="result-box">
+    <h3>Projekto tikslas</h3>
     <p>
-        Projektas kuriamas moduliniu principu, todėl atskiros dalys yra
-        suskirstytos į skirtingus Django app modulius.
+        Sukurti internetinę sistemą, kurioje būtų galima <strong>validuoti</strong> sekas,
+        atlikti <strong>bazinę analizę</strong> ir vykdyti <strong>Needleman–Wunsch</strong>
+        globalų lygiavimą su score matricos ir traceback vizualizacija.
     </p>
+</div>
 
+<div class="result-box">
+    <h3>Framework architektūra</h3>
     <ul>
-        <li>pagrindinio puslapio modulio,</li>
-        <li>vartotojo valdymo modulio,</li>
-        <li>sekų įvedimo ir validacijos modulio,</li>
-        <li>sekų analizės modulio,</li>
-        <li>rezultatų saugojimo modulio.</li>
+        <li><strong>sequences/modules.py</strong> — modulių registras (pavadinimas, tipas, entry_point, I/O formatas)</li>
+        <li><strong>sequences/module_runner.py</strong> — bendras paleidimo adapteris (<code>run_module</code>)</li>
+        <li><strong>sequences/views.py</strong> — užklausos apdorojimas ir rezultatų atvaizdavimas</li>
+        <li><strong>sequences/utils.py</strong> — basic analysis modulis (Python)</li>
+        <li><strong>alignment/algorithms.py</strong> — NW modulis (Python)</li>
     </ul>
-
     <p>
-        Projekto tikslas- sukurti internetinę sistemą biologinių sekų analizei, kurioje būtų galima valyduoti sekas,
-        atlikti bazinę analizę ir vykdyti Needleman–Wunsch globalų lygiavimą.
+        Runner palaiko <code>type: python</code> ir <code>type: command</code> — todėl
+        galima integruoti ir išorines programas (C, shell), nepriklausomai nuo kalbos.
     </p>
+</div>
+
+<div class="result-box home-cta-box">
+    <a href="{% url 'sequence_input' %}" class="primary-button">Eiti į sekų analizę</a>
+</div>
 {% endblock %}

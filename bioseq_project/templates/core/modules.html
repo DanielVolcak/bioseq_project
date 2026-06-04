@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Analizės moduliai{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Analizės moduliai</h2>
+    <p>
+        Bioinformatinio karkaso modulių registras. Kiekvienas modulis turi tipą,
+        paleidimo būdą (<code>entry_point</code>) ir formalų įvesties / išvesties formatą.
+        Paleidimas vyksta per <strong>module_runner</strong> — nepriklausomai nuo to,
+        ar modulis yra Python funkcija, ar išorinė programa.
+    </p>
+</div>
+
+{% for module in modules %}
+    <div class="result-box">
+        <h3>{{ module.name }}</h3>
+        <p><strong>Identifikatorius:</strong> {{ module.slug }}</p>
+        <p><strong>Tipas:</strong> {{ module.type }}</p>
+        <p><strong>Paleidimas:</strong> <code>{{ module.entry_point }}</code></p>
+        <p><strong>Įvestis:</strong> {{ module.input_format|join:", " }}</p>
+        <p><strong>Išvestis:</strong> {{ module.output_format|join:", " }}</p>
+        <p>{{ module.description }}</p>
+    </div>
+{% endfor %}
+
+<div class="result-box home-cta-box">
+    <p>Modulius paleiskite per bendrą framework įvesties puslapį.</p>
+    <a href="{% url 'sequence_input' %}" class="primary-button">Paleisti analizę</a>
+</div>
+{% endblock %}

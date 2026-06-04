@@ -8,15 +8,15 @@ def clean_sequence(seq):
 
 
 def validate_dna(seq):
-    return set(seq).issubset(DNA_ALLOWED)
+    return bool(seq) and set(seq).issubset(DNA_ALLOWED)
 
 
 def validate_rna(seq):
-    return set(seq).issubset(RNA_ALLOWED)
+    return bool(seq) and set(seq).issubset(RNA_ALLOWED)
 
 
 def validate_protein(seq):
-    return set(seq).issubset(PROTEIN_ALLOWED)
+    return bool(seq) and set(seq).issubset(PROTEIN_ALLOWED)
 
 
 def validate_sequence_by_type(seq, sequence_type):

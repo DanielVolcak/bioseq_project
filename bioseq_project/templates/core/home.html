@@ -4,95 +4,112 @@
 
 {% block content %}
 <div class="page-header">
-    <h2>Bioinformatinė sekų analizės ir lygiavimo sistema</h2>
+    <h2>Bioinformatinis modulių integravimo karkasas</h2>
     <p>
-        <strong>BioSeq Project</strong> — tai žiniatinklio aplikacija, skirta biologinių sekų
-        tikrinimui, bazinei statistikai ir <strong>globaliam sekų lygiavimui</strong> naudojant
-        klasikinį <strong>Needleman–Wunsch (NW)</strong> algoritmą. Sistema leidžia greitai
-        palyginti dvi DNR, RNR arba baltymų sekas ir vizualiai įvertinti jų panašumą.
+        <strong>BioSeq Project</strong> — tai ne vienas algoritmas, o <strong>framework</strong>,
+        skirtas bioinformatinių analizės modulių integracijai. Sistema priima naudotojo užklausą,
+        validuoja duomenis, per <strong>modulių registrą</strong> ir <strong>runner</strong> sluoksnį
+        perduoda informaciją pasirinktam moduliui, paleidžia jį ir parodo rezultatą vienoje sąsajoje.
     </p>
-    <a href="{% url 'sequence_input' %}" class="primary-button">Pradėti analizę</a>
+    <p>
+        Moduliai gali būti realizuoti <strong>Python</strong> arba kaip <strong>išorinės programos</strong>
+        (C, shell ir kt.) — karkasas priklauso ne nuo kalbos, o nuo modulio specifikacijos registre.
+    </p>
+    <p>
+        <a href="{% url 'modules' %}">Peržiūrėti modulių katalogą</a> ·
+        <a href="{% url 'sequence_input' %}" class="primary-button">Paleisti analizę</a>
+    </p>
+</div>
+
+<div class="result-box">
+    <h3>Kaip veikia karkasas?</h3>
+    <ol class="home-steps">
+        <li><strong>Užklausa</strong> — naudotojas pateikia sekas ir parametrus per bendrą įvesties puslapį.</li>
+        <li><strong>Validacija</strong> — karkasas patikrina duomenis prieš modulių paleidimą.</li>
+        <li><strong>Payload</strong> — suformuojamas vieningas duomenų paketas (<code>run_module</code>).</li>
+        <li><strong>Registras</strong> — <code>modules.py</code> nurodo modulio tipą, entry point ir I/O formatą.</li>
+        <li><strong>Runner</strong> — <code>module_runner.py</code> paleidžia modulį (<code>python</code> arba <code>command</code>).</li>
+        <li><strong>Rezultatas</strong> — modulio atsakymas atvaizduojamas vienoje vartotojo sąsajoje.</li>
+    </ol>
 </div>
 
 <div class="results-grid">
     <div class="result-box">
-        <h3>Kokią problemą sprendžia NW?</h3>
+        <h3>Šiuo metu integruoti moduliai</h3>
+        <ul>
+            <li>
+                <strong>Basic Sequence Analysis</strong> (<code>python</code>) —
+                sekos ilgis, simbolių dažniai, GC % (DNR/RNR)
+            </li>
+            <li>
+                <strong>Needleman–Wunsch Alignment</strong> (<code>python</code>) —
+                globalus sekų lygiavimas, score matrica, traceback
+            </li>
+        </ul>
         <p>
-            Dvi biologinės sekos retai būna identiškos: įvyksta mutacijos, įterpimai, ištrynimai.
-            Lygiavimas atsako į klausimą: <em>kaip geriausiai „uždėti“ vieną seką ant kitos</em>,
-            kad bendras balas (score) būtų didžiausias.
-        </p>
-        <p>
-            <strong>Globalus lygiavimas</strong> reiškia, kad lyginamos <strong>visos</strong>
-            abi sekos nuo pradžios iki pabaigos — tinka pilno geno ar baltymo fragmentų
-            palyginimui, kai sekos ilgiai panašūs.
+            NW čia yra <em>vienas iš modulių</em>, o ne visa sistema. Nauji algoritmai
+            pridedami registre be view perrašymo.
         </p>
     </div>
 
     <div class="result-box">
-        <h3>Ką galite atlikti sistemoje?</h3>
+        <h3>Ką galite atlikti dabar?</h3>
         <ul>
             <li>Įvesti dvi sekas ir pasirinkti tipą (DNR / RNR / baltymas)</li>
-            <li>Automatiškai išvalyti ir patikrinti simbolius pagal tipą</li>
-            <li>Gauti ilgį, simbolių dažnius ir GC % (DNR/RNR)</li>
-            <li>Vykdyti Needleman–Wunsch lygiavimą su pasirenkamais balais</li>
-            <li>Matyti sulygiuotas sekas, galutinį score ir score matricą su traceback keliu</li>
+            <li>Automatiškai išvalyti ir patikrinti simbolius</li>
+            <li>Paleisti bazinę analizę per integruotą modulį</li>
+            <li>Paleisti Needleman–Wunsch lygiavimą su pasirenkamais balais</li>
+            <li>Peržiūrėti modulių katalogą su tipu, entry point ir I/O formatu</li>
         </ul>
     </div>
 </div>
 
 <div class="result-box">
-    <h3>Needleman–Wunsch algoritmas — esmė</h3>
+    <h3>Išorinių modulių palaikymas</h3>
     <p>
-        Algoritmą 1970 m. pasiūlė Saulis Needleman ir Christianas Wunschas. Jis remiasi
-        <strong>dinaminio programavimo</strong> idėja: optimalus sprendimas sudaromas iš
-        optimalių mažesnių subproblemų.
+        Runner sluoksnis palaiko <code>type: command</code> — tai reiškia, kad modulis gali būti
+        atskira vykdoma programa (pvz. C kompiliatoriaus sukurtas binary ar shell skriptas).
+        Programa gauna JSON failą su įvestimi ir grąžina JSON rezultatą į stdout.
+    </p>
+    <p class="home-note">
+        <strong>Demonstracijai šiuo metu aktyvūs Python moduliai.</strong>
+        Architektūra paruošta ir išoriniams algoritmams — juos pakanka užregistruoti
+        <code>modules.py</code> ir pateikti vykdomą failą.
+    </p>
+</div>
+
+<div class="result-box">
+    <h3>Needleman–Wunsch modulis — trumpai</h3>
+    <p>
+        Vienas integruotų modulių — globalus sekų lygiavimas dinaminio programavimo principu.
+        Algoritmas 1970 m. pasiūlė Saulis Needleman ir Christianas Wunschas.
     </p>
 
     <div class="results-grid">
         <div class="result-box home-step-box">
             <h4>1. Score matrica</h4>
-            <p>
-                Sudaroma lentelė, kurios eilutės atitinka pirmą seką, stulpeliai — antrą.
-                Kiekvienas langelis saugo geriausią įmanomą balą iki tos pozicijos.
-            </p>
+            <p>Sudaroma lentelė pagal abi sekas; kiekviename langelyje saugomas geriausias balas.</p>
         </div>
         <div class="result-box home-step-box">
             <h4>2. Užpildymas</h4>
-            <p>
-                Kiekvienam langeliui renkama didžiausia reikšmė iš trijų krypčių:
-                <strong>diagonal</strong> (sutapimas / nesutapimas),
-                <strong>up</strong> (tarpas pirmajoje sekoje),
-                <strong>left</strong> (tarpas antroje sekoje).
-            </p>
+            <p>Renkama didžiausia reikšmė iš diagonal / up / left krypčių (match, mismatch, gap).</p>
         </div>
         <div class="result-box home-step-box">
             <h4>3. Traceback</h4>
-            <p>
-                Nuo matricos kampo einama atgal optimaliu keliu ir atkuriamos
-                sulygiuotos sekos su simboliais <code>-</code> (gaps), kur reikia.
-            </p>
+            <p>Atkuriamos sulygiuotos sekos su simboliais <code>-</code>, kur reikia tarpų.</p>
         </div>
     </div>
-
-    <p class="home-note">
-        <strong>Scoring parametrai sistemoje:</strong>
-        <em>match score</em> — taškas už sutampančius simbolius;
-        <em>mismatch penalty</em> — bauda už nesutapimą;
-        <em>gap penalty</em> — bauda už tarpą. Kuo didesnė bauda, tuo algoritmas labiau
-        vengia klaidų ir tarpų.
-    </p>
 </div>
 
 <div class="result-box">
     <h3>Kaip naudotis (3 žingsniai)</h3>
     <ol class="home-steps">
-        <li>Eikite į skiltį <strong>„Nauja analizė“</strong> ir įveskite dvi sekas.</li>
-        <li>Pasirinkite sekos tipą ir, jei reikia, pakoreguokite match / mismatch / gap vertes.</li>
-        <li>Pateikite formą — sistema parodys analizę, lygiavimo rezultatą ir (trumpoms sekoms) score matricą su paryškintu traceback keliu.</li>
+        <li>Eikite į <strong>„Nauja analizė“</strong> ir įveskite dvi sekas.</li>
+        <li>Pasirinkite sekos tipą ir scoring parametrus.</li>
+        <li>Pateikite formą — karkasas paleis integruotus modulius ir parodys rezultatus.</li>
     </ol>
     <p class="warning-text home-limit-note">
-        Dėl našumo pilna score matrica rodoma tik tada, kai abi sekos ne ilgesnės nei 30 simbolių.
+        Pilna score matrica rodoma, kai abi sekos ne ilgesnės nei 30 simbolių.
         Ilgesnėms sekoms vis tiek skaičiuojamas lygiavimas ir galutinis balas.
     </p>
 </div>
@@ -101,28 +118,30 @@
     <div class="result-box">
         <h3>Technologijos</h3>
         <ul>
-            <li>Python ir Django — serverio logika ir šablonai</li>
-            <li>Modulinė architektūra (<code>sequences</code>, <code>alignment</code>, <code>core</code>)</li>
-            <li>HTML/CSS — rezultatų ir matricos atvaizdavimas naršyklėje</li>
+            <li>Python, Django — karkaso logika ir UI</li>
+            <li><code>sequences/modules.py</code> — modulių registras</li>
+            <li><code>sequences/module_runner.py</code> — modulių paleidimo adapteris</li>
+            <li><code>sequences/utils.py</code>, <code>alignment/algorithms.py</code> — modulių implementacijos</li>
+            <li>HTML/CSS — rezultatų atvaizdavimas</li>
         </ul>
     </div>
 
     <div class="result-box">
         <h3>Ateities kryptys</h3>
-        <p>
-            Galima plėsti sistemą FASTA failų įkėlimu, rezultatų saugojimu duomenų bazėje,
-            analizės istorija ir papildomais algoritmais — pvz., <strong>Smith–Waterman</strong>
-            lokaliu lygiavimu, kai svarbios tik panašios sekų atkapos.
-        </p>
+        <ul>
+            <li>Papildomi moduliai (Smith–Waterman, FASTA analizė ir kt.)</li>
+            <li>Išorinių C/shell programų integracija per <code>command</code> tipą</li>
+            <li>Rezultatų saugojimas duomenų bazėje ir analizės istorija</li>
+        </ul>
     </div>
 </div>
 
 <div class="result-box home-cta-box">
-    <h3>Pradėkite nuo savo sekų</h3>
+    <h3>Pradėkite analizę</h3>
     <p>
-        Įveskite dvi sekas, pasirinkite tipą ir paleiskite Needleman–Wunsch analizę —
-        rezultatai bus parodyti iš karto, be papildomos programinės įrangos.
+        Pateikite sekas per framework įvesties puslapį — karkasas validuos duomenis,
+        paleis integruotus modulius ir parodys rezultatus naršyklėje.
     </p>
-    <a href="{% url 'sequence_input' %}" class="primary-button">Eiti į sekų įvedimą</a>
+    <a href="{% url 'sequence_input' %}" class="primary-button">Eiti į analizės paleidimą</a>
 </div>
 {% endblock %}

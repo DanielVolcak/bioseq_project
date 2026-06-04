@@ -1,3 +1,13 @@
+"""
+Basic sequence analysis module.
+
+This module provides functions for:
+- sequence length calculation
+- symbol frequency calculation
+- GC content calculation
+"""
+
+
 def get_sequence_length(seq):
     return len(seq)
 

@@ -4,16 +4,28 @@
 
 {% block content %}
 <div class="page-header">
-    <h2>Sekų įvedimas</h2>
+    <h2>Analizės modulių paleidimas</h2>
     <p>
-        Įveskite dvi biologines sekas, pasirinkite sekos tipą ir paleiskite
-        Needleman–Wunsch globalų lygiavimą.
+        Šis puslapis veikia kaip bendras bioinformatinių analizės modulių paleidimo taškas.
+        Naudotojo įvestos sekos yra validuojamos, o po to perduodamos integruotiems
+        moduliams: <strong>bazinei sekų analizei</strong> ir <strong>Needleman–Wunsch</strong>
+        globaliam lygiavimui.
+    </p>
+    <p>
+        <a href="{% url 'modules' %}">Peržiūrėti visus integruotus modulius</a>
     </p>
 </div>
 
 <div class="form-card">
     <form method="post">
         {% csrf_token %}
+        {% if form.non_field_errors %}
+            <ul class="errorlist">
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
         {{ form.as_p }}
         <button type="submit" class="primary-button">Vykdyti analizę</button>
     </form>
@@ -109,8 +121,6 @@
                 </p>
             {% endif %}
         </div>
-
-          
     {% endif %}
 {% endif %}
 {% endblock %}
