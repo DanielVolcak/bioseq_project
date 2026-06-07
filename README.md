@@ -46,11 +46,9 @@ first-assigment/
     │   ├── utils.py          # Basic analysis modulis
     │   ├── validators.py
     │   └── forms.py
-    ├── alignment/
-    │   └── algorithms.py     # NW modulis
-    ├── users/                # (ateityje)
-    ├── results/              # (ateityje)
-    ├── tools/                # Išorinių modulių vykdomi failai
+    ├── alignment/              # NW lygiavimo modulis
+    │   └── algorithms.py
+    ├── tools/                  # Išorinių modulių vykdomi failai (.gitkeep)
     ├── static/css/
     └── templates/
 ```
