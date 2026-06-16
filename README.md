@@ -2,7 +2,6 @@
 
 Bioinformatinis **modulių integravimo karkasas** (framework), sukurtas Django. Sistema priima naudotojo užklausą, validuoja duomenis, per modulių registrą ir runner sluoksnį paleidžia analizės modulius ir parodo rezultatus vienoje sąsajoje.
 
-> **Kursinis darbas** — bioinformatinių algoritmų integracijos platforma, kur NW ir bazinė analizė yra **moduliai**, o ne visa sistema.
 
 ## Funkcijos
 
