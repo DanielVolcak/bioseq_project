@@ -83,7 +83,7 @@ first-assigment/
 - pip
 - make (neprivaloma, bet rekomenduojama — žr. Makefile)
 
-## Greitas paleidimas kitame kompiuteryje (rekomenduojama)
+## Greitas paleidimas (rekomenduojama)
 
 **Reikalavimas:** Python 3.10+ ([python.org](https://www.python.org/downloads/))
 
@@ -168,7 +168,7 @@ python manage.py test tests.test_needleman_wunsch --verbosity=2
 
 Formalūs testavimo scenarijai kursiniui: **`docs/TESTAVIMO_SCENARIJAI.md`**
 
-## Paleidimas kitame kompiuteryje (checklist)
+## Paleidimas
 
 1. Nukopijuokite / išarchyvuokite projektą
 2. Įsitikinkite, kad įdiegtas **Python 3.10+** (`python3 --version`)
