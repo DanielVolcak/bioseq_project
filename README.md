@@ -42,7 +42,7 @@ Rezultatai → UI
 
 | Komponentas       | Versija         |
 | ----------------- | --------------- |
-| Python            | 3.10 – 3.13     |
+| Python            | 3.12 ir +     |
 | Django            | 6.0.x           |
 | Duomenų bazė      | SQLite          |
 | Testavimo sistema | Django unittest |
@@ -56,7 +56,7 @@ Visos priklausomybės aprašytos `requirements.txt` faile.
 
 Prieš paleidžiant projektą reikia turėti:
 
-* Python 3.10 arba naujesnę versiją
+* Python 3.12 arba naujesnę versiją
 * Git
 
 Python versiją galima patikrinti:
