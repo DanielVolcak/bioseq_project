@@ -1,200 +1,226 @@
 # BioSeq Project
 
-Bioinformatinis **modulių integravimo karkasas** (framework), sukurtas Django. Sistema priima naudotojo užklausą, validuoja duomenis, per modulių registrą ir runner sluoksnį paleidžia analizės modulius ir parodo rezultatus vienoje sąsajoje.
+Bioinformatinis **modulių integravimo karkasas** (framework), sukurtas naudojant Django. Sistema priima naudotojo užklausą, validuoja biologines sekas, per modulių registrą ir vykdymo sluoksnį paleidžia analizės modulius bei pateikia rezultatus vieningoje naudotojo sąsajoje.
 
+---
 
-## Funkcijos
+# Funkcijos
 
-- Modulių registras su formalia specifikacija (`type`, `entry_point`, I/O formatas)
-- Vieningas modulių paleidimas per `run_module(slug, payload)`
-- Palaikomi **Python** moduliai ir paruošta **išorinių programų** integracija (`command` — C, shell ir kt.)
-- Sekų validacija (DNR / RNR / baltymas)
-- Integruoti moduliai:
-  - **Basic Sequence Analysis** — ilgis, dažniai, GC %
-  - **Needleman–Wunsch Alignment** — globalus lygiavimas, score matrica, traceback
+* Modulių registras su formalia specifikacija (`type`, `entry_point`, įvesties ir išvesties formatai).
+* Vieningas modulių paleidimas per `run_module(slug, payload)`.
+* Palaikomi **Python** moduliai.
+* Paruošta **išorinių programų** integracija (`command` tipas – C, Shell ir kt.).
+* DNR, RNR ir baltymų sekų validacija.
+* Integruoti analizės moduliai:
 
-## Architektūra
+  * **Basic Sequence Analysis** – sekos ilgis, simbolių dažniai, GC procentas.
+  * **Needleman–Wunsch Alignment** – globalus sekų lygiavimas, balų matrica ir traceback kelias.
 
-```
+---
+
+# Architektūra
+
+```text
 Užklausa (sequence_input view)
         ↓
 Validacija + vieningas payload
         ↓
-run_module()  ←  sequences/module_runner.py
+run_module()
+(module_runner.py)
         ↓
-modules.py registras  →  type: python | command
+Modulių registras
+(modules.py)
         ↓
-Modulio rezultatas  →  UI
+Python arba Command modulis
+        ↓
+Rezultatai → UI
 ```
 
-## Projekto struktūra
+---
 
-```
-first-assigment/
-├── setup.sh                  # Mac/Linux: vienkartinis paruošimas
-├── run.sh                    # Mac/Linux: paleisti serverį
-├── setup.bat                 # Windows: vienkartinis paruošimas
-├── run.bat                   # Windows: paleisti serverį
-├── Makefile                  # install, migrate, run, test, setup, ...
-├── README.md                 # Šis failas
-├── docs/
-│   ├── SISTEMOS_ARCHITEKTURA.md
-│   └── TESTAVIMO_SCENARIJAI.md   # Formalūs testavimo scenarijai (LaTeX)
-├── .gitignore
-└── bioseq_project/           # Django projektas
-    ├── manage.py
-    ├── requirements.txt
-    ├── tests/                # Unit testai (Django unittest)
-    │   ├── test_validators.py
-    │   ├── test_basic_analysis.py
-    │   ├── test_needleman_wunsch.py
-    │   └── test_module_runner.py
-    ├── config/               # Projekto nustatymai, URL
-    ├── core/                 # Pagrindinis puslapis, modulių katalogas
-    ├── sequences/            # Framework sluoksnis
-    │   ├── modules.py        # Modulių registras
-    │   ├── module_runner.py  # Modulių paleidimo adapteris
-    │   ├── views.py          # Integracijos taškas (request handler)
-    │   ├── utils.py          # Basic analysis modulis
-    │   ├── validators.py
-    │   └── forms.py
-    ├── alignment/              # NW lygiavimo modulis
-    │   └── algorithms.py
-    ├── tools/                  # Išorinių modulių vykdomi failai (.gitkeep)
-    ├── static/css/
-    └── templates/
-```
+# Naudota aplinka
 
-## Naudota aplinka / Used environment
+| Komponentas       | Versija         |
+| ----------------- | --------------- |
+| Python            | 3.10 – 3.13     |
+| Django            | 6.0.x           |
+| Duomenų bazė      | SQLite          |
+| Testavimo sistema | Django unittest |
+| Virtuali aplinka  | venv            |
 
-| Komponentas | Versija / reikalavimas |
-|-------------|------------------------|
-| **Python** | 3.10 – 3.13 (rekomenduojama 3.11+) |
-| **Django** | 6.0.x (`requirements.txt`: `Django>=6.0,<7`) |
-| **Duomenų bazė** | SQLite (numatyta, `db.sqlite3` sukuria `migrate`) |
-| **Testai** | Django built-in `unittest` (`manage.py test`) |
-| **Papildomi paketai** | `asgiref`, `sqlparse` (Django priklausomybės, įdiegiamos automatiškai) |
+Visos priklausomybės aprašytos `requirements.txt` faile.
 
-> Versijos fiksuojamos `requirements.txt` ir šiame README. Paleidimui pakanka `pip install -r requirements.txt`.
+---
 
-## Reikalavimai
+# Reikalavimai
 
-- Python 3.10+
-- pip
-- make (neprivaloma, bet rekomenduojama — žr. Makefile)
+Prieš paleidžiant projektą reikia turėti:
 
-## Greitas paleidimas (rekomenduojama)
+* Python 3.10 arba naujesnę versiją
+* Git
 
-**Reikalavimas:** Python 3.10+ ([python.org](https://www.python.org/downloads/))
-
-### Mac / Linux — 2 komandos
+Python versiją galima patikrinti:
 
 ```bash
-git clone <repo-url> first-assigment   # arba nukopijuokite aplanką
+python3 --version
+```
+
+---
+
+# Diegimas ir paleidimas
+
+## Linux / macOS
+
+Klonuokite repozitoriją:
+
+```bash
+git clone <repo-url>
 cd first-assigment
+```
+
+Suteikite vykdymo teises skriptams:
+
+```bash
 chmod +x setup.sh run.sh
-./setup.sh      # vienkartinis paruošimas (venv + install + migrate)
-./run.sh        # paleidžia serverį
 ```
 
-Naršyklėje: **http://127.0.0.1:8000/**
-
-### Windows — 2 komandos
-
-```cmd
-cd first-assigment
-setup.bat
-run.bat
-```
-
-### Alternatyva: Makefile
+Paleiskite paruošimo skriptą:
 
 ```bash
-cd first-assigment
-make setup      # venv + install + migrate + check (vienas žingsnis)
-make run
+./setup.sh
 ```
 
-> **Pastaba:** `.venv/` ir `db.sqlite3` nereikia siųsti — sukuriami automatiškai paleidus `setup.sh` / `setup.bat`.
+Skriptas automatiškai:
 
-## Paleidimas (Makefile — detaliau)
+* patikrina Python versiją;
+* sukuria virtualią aplinką;
+* įdiegia visas priklausomybes;
+* įdiegia Django;
+* paleidžia duomenų bazės migracijas;
+* atlieka Django sistemos patikrą.
+
+Paleiskite serverį:
 
 ```bash
-cd first-assigment
-
-make venv                              # sukurti .venv (vieną kartą)
-source bioseq_project/.venv/bin/activate   # Windows: bioseq_project\.venv\Scripts\activate
-make install
-make migrate
-make run
+./run.sh
 ```
 
-Naršyklėje: **http://127.0.0.1:8000/**
+Sistema bus pasiekiama adresu:
 
-Greita instrukcija terminale: `make demo`
+```text
+http://127.0.0.1:8000/
+```
 
-## Paleidimas (be Makefile)
+---
+
+## Windows
+
+Projektas buvo kuriamas ir testuojamas Linux/macOS aplinkoje.
+
+Windows naudotojams rekomenduojama naudoti **WSL (Windows Subsystem for Linux)**.
+
+WSL diegimo instrukcija:
+
+https://learn.microsoft.com/en-us/windows/wsl/install
+
+Įdiegus WSL, vykdykite tas pačias Linux instrukcijas.
+
+---
+
+# Testai
+
+Visi testai:
 
 ```bash
-cd first-assigment/bioseq_project
-
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-python manage.py migrate
-python manage.py runserver
+make test
 ```
 
-> Jei matote `No module named 'django'`, aktyvuokite virtualią aplinką: `source .venv/bin/activate`
-
-## Testai
+Needleman–Wunsch modulio testai:
 
 ```bash
-cd first-assigment
-
-make test        # visi testai
-make test-nw     # tik Needleman–Wunsch testai
-make check       # Django sistemos patikra (manage.py check)
-make clean       # išvalo __pycache__
+make test-nw
 ```
 
-Be Makefile (iš `bioseq_project/` su aktyvuota `.venv`):
+Django sistemos patikra:
+
+```bash
+make check
+```
+
+Laikinų failų išvalymas:
+
+```bash
+make clean
+```
+
+Be Makefile:
 
 ```bash
 python manage.py test tests --verbosity=2
-python manage.py test tests.test_needleman_wunsch --verbosity=2
 ```
 
-Formalūs testavimo scenarijai kursiniui: **`docs/TESTAVIMO_SCENARIJAI.md`**
+Formalūs testavimo scenarijai pateikti:
 
-## Paleidimas
+```text
+docs/TESTAVIMO_SCENARIJAI.md
+```
 
-1. Nukopijuokite / išarchyvuokite projektą
-2. Įsitikinkite, kad įdiegtas **Python 3.10+** (`python3 --version`)
-3. `cd first-assigment && make venv && source bioseq_project/.venv/bin/activate`
-4. `make install`
-5. `make migrate`
-6. `make test` — patikrinti, kad viskas veikia
-7. `make run` — atidaryti http://127.0.0.1:8000/
+---
 
-> `.venv/` ir `db.sqlite3` nebūtina siųsti — sukuriami lokaliai.
+# Projekto struktūra
 
-## Puslapiai
+```text
+first-assigment/
+├── setup.sh
+├── run.sh
+├── setup.bat
+├── run.bat
+├── Makefile
+├── README.md
+├── docs/
+│   ├── SISTEMOS_ARCHITEKTURA.md
+│   └── TESTAVIMO_SCENARIJAI.md
+└── bioseq_project/
+    ├── manage.py
+    ├── requirements.txt
+    ├── tests/
+    ├── config/
+    ├── core/
+    ├── sequences/
+    │   ├── modules.py
+    │   ├── module_runner.py
+    │   ├── validators.py
+    │   ├── forms.py
+    │   ├── views.py
+    │   └── utils.py
+    ├── alignment/
+    │   └── algorithms.py
+    ├── tools/
+    ├── static/
+    └── templates/
+```
 
-| URL | Aprašymas |
-|-----|-----------|
-| `/` | Pagrindinis — apie karkasą |
-| `/modules/` | Integruotų modulių katalogas |
-| `/sequences/input/` | Analizės modulių paleidimas |
-| `/about/` | Apie projektą |
+---
 
-## Kaip pridėti naują modulį
+# Sistemos puslapiai
 
-### 1. Python modulis
+| URL                 | Aprašymas                    |
+| ------------------- | ---------------------------- |
+| `/`                 | Pagrindinis puslapis         |
+| `/modules/`         | Integruotų modulių katalogas |
+| `/sequences/input/` | Sekų analizės forma          |
+| `/about/`           | Informacija apie projektą    |
 
-1. Implementuokite funkciją (pvz. `alignment/algorithms.py`).
-2. Užregistruokite `sequences/modules.py`:
+---
+
+# Naujo modulio pridėjimas
+
+## Python modulis
+
+1. Sukurkite funkciją, kuri vykdys analizę.
+2. Užregistruokite modulį `sequences/modules.py`.
+
+Pavyzdys:
 
 ```python
 {
@@ -208,20 +234,41 @@ Formalūs testavimo scenarijai kursiniui: **`docs/TESTAVIMO_SCENARIJAI.md`**
 }
 ```
 
-3. Paleiskite per view: `run_module("mano-modulis", payload)`.
+3. Paleiskite modulį:
 
-### 2. Išorinė programa (C, shell)
+```python
+run_module("mano-modulis", payload)
+```
 
-1. Sukurkite vykdomą failą `bioseq_project/tools/mano_tool`.
-2. Konvencija: gauna JSON failo kelią kaip argumentą, grąžina JSON į stdout.
-3. Registre nurodykite `"type": "command"` ir `"entry_point": "tools/mano_tool"`.
+## Išorinė programa
 
-## Technologijos
+1. Sukurkite vykdomą failą kataloge:
 
-- Python 3, Django 6
-- HTML / CSS
-- Modulinė architektūra (`core`, `sequences`, `alignment`)
+```text
+bioseq_project/tools/
+```
 
-## Licencija
+2. Programa turi priimti JSON failo kelią kaip argumentą.
+3. Rezultatą turi grąžinti JSON formatu į `stdout`.
+4. Modulių registre naudokite:
 
-Kursinis darbas — naudokite pagal institucijos reikalavimus.
+```python
+"type": "command"
+```
+
+---
+
+# Technologijos
+
+* Python 3
+* Django 6
+* HTML
+* CSS
+* SQLite
+* Modulinė architektūra
+
+---
+
+# Licencija
+
+Projektas sukurtas kaip kursinio darbo dalis. Naudojimas ir platinimas priklauso nuo institucijos reikalavimų.
