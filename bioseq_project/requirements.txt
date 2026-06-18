@@ -1,5 +1,4 @@
 # BioSeq Project — Python priklausomybės
-# Rekomenduojama Python versija: 3.10 – 3.13
 # Testuota su: Python 3.13, Django 6.0.5
 
-Django>=6.0,<7
+Django==6.0.5

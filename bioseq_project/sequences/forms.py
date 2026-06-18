@@ -9,7 +9,7 @@ SEQUENCE_TYPE_CHOICES = [
 
 class SequenceInputForm(forms.Form):
     sequence_1 = forms.CharField(
-        label='Prima seka',
+        label='Pirmoji seka',
         widget=forms.Textarea(
             attrs={
                 'rows': 5,
@@ -19,7 +19,7 @@ class SequenceInputForm(forms.Form):
     )
 
     sequence_2 = forms.CharField(
-        label='Antra seka', 
+        label='Antroji seka', 
         widget=forms.Textarea(
             attrs={
                 'rows': 5,
@@ -35,16 +35,16 @@ class SequenceInputForm(forms.Form):
     )
 
     match_score = forms.IntegerField(
-        label='Match score',
+        label='Sutapimo balas',
         initial=1,
     )
 
     mismatch_penalty = forms.IntegerField(
-        label='Mismatch penalty',
+        label='Nesutapimo bauda',
         initial=-1,
     )
 
     gap_penalty = forms.IntegerField(
-        label='Gap penalty',
+        label='Tarpo bauda',
         initial=-2,
     ) 
