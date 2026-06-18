@@ -268,7 +268,3 @@ bioseq_project/tools/
 * Modulinė architektūra
 
 ---
-
-# Licencija
-
-Projektas sukurtas kaip kursinio darbo dalis. Naudojimas ir platinimas priklauso nuo institucijos reikalavimų.
