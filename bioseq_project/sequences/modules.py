@@ -40,6 +40,17 @@ AVAILABLE_MODULES = [
         ],
         "enabled": True,
     },
+    {
+        "name" : "Reverse Complement",
+        "slug" : "reverse-complement",
+        "description" : "Apsakiciuoja DNR sekoa atvirkstine komplementaria seka",
+        "app" : "sequences",
+        "type" : "python",
+        "entry_point" : "sequences.reverse_complement.reverse_complement",
+        "input_format" : ["sequence"],
+        "output_format": ["reverse_complement"],
+        "enabled": True,
+    },
     # Pavyzdys išoriniam moduliui (C, shell ir kt.) — įjungti, kai yra vykdomas failas:
     # {
     #     "name": "External GC Tool",

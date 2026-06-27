@@ -8,7 +8,7 @@
     <p>
         Šis puslapis veikia kaip bendras bioinformatinių analizės modulių paleidimo taškas.
         Naudotojo įvestos sekos yra validuojamos, o po to perduodamos integruotiems
-        moduliams: <strong>bazinei sekų analizei</strong> ir <strong>Needleman–Wunsch</strong>
+        moduliams: <strong>bazinei sekų analizei</strong> , <strong>atvirkstinei komplementariai sekai</strong> ir <strong>Needleman–Wunsch</strong>
         globaliam lygiavimui.
     </p>
     <p>
@@ -70,6 +70,20 @@
             {% endif %}
         </div>
     </div>
+
+    {% if selected_type == "DNA"  and reverse_result_1 %}
+        <div class="result-box">
+            <h3>Atvirkstine komplementaria seka</h3>
+
+            <p><strong>Pirma seka:</strong> {{cleaned_sequence_1}}</p>
+            <p><strong>Atvirskstine komplementaria seka:</strong></p>
+            <div class="sequence-block"> {{ reverse_result_1.reverse_complement }}</div>
+
+            <p><strong>Antra seka:</strong> {{cleaned_sequence_2}}</p>
+            <p><strong>Atvirkstine komplementaria seka:</strong></p>
+            <div class="sequence-block"> {{ reverse_result_2.reverse_complement }}</div>
+        </div>
+    {% endif %}
 
     {% if alignment_result %}
         <div class="result-box">

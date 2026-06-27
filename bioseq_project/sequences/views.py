@@ -105,6 +105,16 @@ def sequence_input(request):
                         "sequence_type": sequence_type,
                     })
                     alignment_result = run_module("needleman-wunsch", framework_payload)
+
+                    reverse_result_1 = None
+                    reverse_result_2 = None
+                    if sequence_type == "DNA":
+                        reverse_result_1 = run_module("reverse-complement", {
+                            "sequence": sequence_1,
+                        })
+                        reverse_result_2 = run_module("reverse-complement", {
+                            "sequence": sequence_2,
+                        })
                 except ModuleRunnerError as exc:
                     form.add_error(None, str(exc))
                     return render(request, 'sequences/input.html', {'form': form})
@@ -134,6 +144,8 @@ def sequence_input(request):
                     'analysis_1': analysis_1,
                     'analysis_2': analysis_2,
                     'alignment_result': alignment_result,
+                    'reverse_result_1': reverse_result_1,
+                    'reverse_result_2': reverse_result_2,
                     'show_matrix': show_matrix,
                 })
 
