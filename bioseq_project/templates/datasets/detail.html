@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ dataset.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{{ dataset.name }}</h2>
+    <p>
+        <span class="badge">{{ dataset.format_label }}</span>
+        {% if dataset.n_records %}· įrašų: {{ dataset.n_records }}{% endif %}
+        · {{ dataset.get_source_display }}{% if dataset.source_detail %} ({{ dataset.source_detail }}){% endif %}
+        · {{ dataset.created|date:"Y-m-d H:i" }}
+    </p>
+    {% if dataset.created_by_job %}
+        <p class="muted">Sukurta užduotyje <a href="{{ dataset.created_by_job.get_absolute_url }}">#{{ dataset.created_by_job.pk }} ({{ dataset.created_by_job.tool_id }})</a></p>
+    {% endif %}
+    <p><a href="{% url 'dataset_download' dataset.pk %}">Atsisiųsti failą</a></p>
+</div>
+
+{% if next_tools %}
+<div class="result-box">
+    <h3>Toliau galima paleisti</h3>
+    <p>
+        {% for tool in next_tools %}
+            <a class="primary-button small" href="{% url 'tool_run' tool.id %}?dataset={{ dataset.pk }}">{{ tool.name }}</a>
+        {% endfor %}
+    </p>
+</div>
+{% endif %}
+
+<div class="result-box">
+    <h3>Peržiūra</h3>
+    {% include "datasets/_preview.html" %}
+</div>
+{% endblock %}

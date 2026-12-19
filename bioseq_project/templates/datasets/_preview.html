@@ -1,0 +1,28 @@
+{% load toolkit_extras %}
+{% if dataset.format == "fasta" %}
+    <table class="data-table">
+        <tr><th>ID</th><th>Aprašas</th><th>Ilgis</th></tr>
+        {% for r in preview.records %}
+            <tr><td>{{ r.id }}</td><td>{{ r.description|truncatechars:70 }}</td><td>{{ r.length }}</td></tr>
+        {% endfor %}
+    </table>
+{% elif dataset.format == "alignment" %}
+    <p>Sekų: {{ preview.n_sequences }} · ilgis: {{ preview.length }} · identiškų stulpelių: {{ preview.identity_percent }} %</p>
+    {% for block in preview.blocks %}
+<pre class="alignment-block">{% for id, seg in block.rows %}{{ id|ljust:20 }} {{ seg|residues }}
+{% endfor %}{{ ""|ljust:20 }} {{ block.conservation }}</pre>
+    {% endfor %}
+{% elif dataset.format == "hmmer_tblout" %}
+    {% if preview.hits %}
+        <table class="data-table">
+            <tr><th>Seka</th><th>E reikšmė</th><th>Balas</th><th>Aprašas</th></tr>
+            {% for h in preview.hits %}
+                <tr><td>{{ h.target }}</td><td>{{ h.evalue|stringformat:".2e" }}</td><td>{{ h.score }}</td><td>{{ h.description|truncatechars:60 }}</td></tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p class="muted">Atitikmenų nerasta.</p>
+    {% endif %}
+{% else %}
+    <pre>{{ preview.text }}</pre>
+{% endif %}
