@@ -74,7 +74,7 @@ Formalūs, trumpi scenarijai demonstracijai ir dokumentui.
 | **Įvestis** | `slug=basic-analysis`, `payload={sequence: ACGT, sequence_type: DNA}` |
 | **Veiksmas** | Kviečiama `run_module()` → registras → `analyze_sequence()` |
 | **Laukiamas rezultatas** | Grąžinamas analizės `dict` su `length=4` |
-| **Testo failas** | `tests/test_module_runner.py` |
+| **Testo failas** | `tests/test_runner.py` (v2: modulių registras pakeistas tool.yaml aprašais) |
 
 ---
 
@@ -86,7 +86,7 @@ Formalūs, trumpi scenarijai demonstracijai ir dokumentui.
 | **Įvestis** | `slug=needleman-wunsch`, payload su `sequence_1`, `sequence_2`, scoring |
 | **Veiksmas** | `run_module("needleman-wunsch", payload)` |
 | **Laukiamas rezultatas** | `alignment_score=1` (ACGT vs ACT) |
-| **Testo failas** | `tests/test_module_runner.py` |
+| **Testo failas** | `tests/test_runner.py` (v2: modulių registras pakeistas tool.yaml aprašais) |
 
 ---
 
@@ -98,7 +98,7 @@ Formalūs, trumpi scenarijai demonstracijai ir dokumentui.
 | **Įvestis** | `slug=neegzistuojantis-modulis` |
 | **Veiksmas** | `run_module()` |
 | **Laukiamas rezultatas** | `UnknownModuleError` |
-| **Testo failas** | `tests/test_module_runner.py` |
+| **Testo failas** | `tests/test_runner.py` (v2: modulių registras pakeistas tool.yaml aprašais) |
 
 ---
 
