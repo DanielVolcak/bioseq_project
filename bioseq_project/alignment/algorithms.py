@@ -5,7 +5,11 @@ This module implements the Needleman-Wunsch global alignment algorithm.
 """
 
 
-def needleman_wunsch(seq1, seq2, match=1, mismatch=-1, gap=-2):
+def needleman_wunsch(sequence_1, sequence_2, match=1, mismatch=-1, gap=-2):
+    # Argumentų pavadinimai sutampa su tool aprašo laukais,
+    # todėl runner'is gali kviesti func(**inputs).
+    seq1, seq2 = sequence_1, sequence_2
+
     rows = len(seq1) + 1
     cols = len(seq2) + 1
 

@@ -58,27 +58,9 @@ def _import_callable(entry_point):
 
 
 def _run_python_module(module_spec, module_input):
-    """Paleidžia Python modulį — kviečia entry_point su input_format laukais."""
+    """Paleidžia Python modulį: func(**module_input)."""
     func = _import_callable(module_spec["entry_point"])
-
-    # analyze_sequence(seq, sequence_type) — poziciniai pirmi du argumentai
-    if module_spec["slug"] == "basic-analysis":
-        return func(
-            module_input["sequence"],
-            module_input["sequence_type"],
-        )
-
-    # needleman_wunsch(seq1, seq2, match=..., mismatch=..., gap=...)
-    if module_spec["slug"] == "needleman-wunsch":
-        return func(
-            module_input["sequence_1"],
-            module_input["sequence_2"],
-            match=module_input["match"],
-            mismatch=module_input["mismatch"],
-            gap=module_input["gap"],
-        )
-
-    # Bendras atvejis: visi input_format laukai kaip keyword argumentai
+    # Visi input_format laukai perduodami kaip keyword argumentai
     return func(**module_input)
 
 
