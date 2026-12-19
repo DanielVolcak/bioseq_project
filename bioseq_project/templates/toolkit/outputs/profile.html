@@ -1,0 +1,10 @@
+<p>Sekų: {{ value.n_sequences }} · stulpelių: {{ value.length }} · vidutinis konservatyvumas: {{ value.mean_conservation }}</p>
+<div class="profile-bars">
+    {% for col in value.columns %}
+        <div class="profile-col" title="{{ col.position }}: {{ col.consensus }} (konservatyvumas {{ col.conservation }})">
+            <div class="profile-bar" style="height: {% widthratio col.conservation 1 100 %}%"></div>
+            <span>{{ col.consensus }}</span>
+        </div>
+    {% endfor %}
+</div>
+<p class="muted">Stulpelio aukštis – konservatyvumas (1 − H/Hmax). Užveskite pelę ant stulpelio.</p>

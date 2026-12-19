@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-q&l&nb93rvqr1#i(*0g-%y-#cn8c9rgz1b8((4uqhiv=eetd0w'
+SECRET_KEY = os.environ.get(
+    "DJANGO_SECRET_KEY",
+    "django-insecure-q&l&nb93rvqr1#i(*0g-%y-#cn8c9rgz1b8((4uqhiv=eetd0w",
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
 
 # Application definition
@@ -41,6 +45,9 @@ INSTALLED_APPS = [
     'core',
     'sequences',
     'alignment',
+    'toolkit',
+    'datasets',
+    'structures',
 ]
 
 MIDDLEWARE = [
@@ -106,9 +113,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'lt'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Europe/Vilnius'
 
 USE_I18N = True
 
@@ -125,3 +132,27 @@ STATICFILES_DIRS = [
 
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Įkelti ir sugeneruoti failai (duomenų rinkiniai, struktūros)
+MEDIA_URL = "media/"
+MEDIA_ROOT = Path(os.environ.get("BIOSEQ_MEDIA_ROOT", BASE_DIR / "media"))
+
+# Django 6 užduočių sistema. ImmediateBackend vykdo užduotį iš karto;
+# foniniam vykdymui užtektų pakeisti BACKEND.
+TASKS = {
+    "default": {
+        "BACKEND": "django.tasks.backends.immediate.ImmediateBackend",
+    }
+}
+
+# --- BioSeq karkaso nustatymai ---------------------------------------
+BIOSEQ_TOOLS_DIR = BASE_DIR / "tools"
+BIOSEQ_COMMAND_TIMEOUT = 300  # s, išorinėms programoms (MAFFT, HMMER)
+BIOSEQ_HTTP_TIMEOUT = 20  # s, nuotoliniams API
+
+UNIPROT_FASTA_URL = "https://rest.uniprot.org/uniprotkb/{accession}.fasta"
+ALPHAFOLD_API_URL = "https://alphafold.ebi.ac.uk/api/prediction/{accession}"
+PDBE_BEST_STRUCTURES_URL = "https://www.ebi.ac.uk/pdbe/api/mappings/best_structures/{accession}"
+

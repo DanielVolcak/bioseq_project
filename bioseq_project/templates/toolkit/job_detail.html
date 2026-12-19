@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load toolkit_extras %}
+
+{% block title %}Užduotis #{{ job.pk }}{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Užduotis #{{ job.pk }}: {{ tool.name|default:job.tool_id }}</h2>
+    <p>
+        <span class="status status-{{ job.status }}">{{ job.get_status_display }}</span>
+        · pradėta {{ job.created|date:"Y-m-d H:i" }}
+        {% if job.duration is not None %}· truko {{ job.duration|floatformat:2 }} s{% endif %}
+    </p>
+    <details>
+        <summary>Parametrai</summary>
+        <table class="data-table">
+            {% for key, value in job.params.items %}
+                <tr><th>{{ key }}</th><td><code>{{ value|truncatechars:80 }}</code></td></tr>
+            {% endfor %}
+        </table>
+    </details>
+</div>
+
+{% if job.status == "error" %}
+    <div class="result-box error-box">
+        <h3>Klaida</h3>
+        <pre>{{ job.error_message }}</pre>
+    </div>
+{% endif %}
+
+{% for item in outputs %}
+    <div class="result-box">
+        <h3>{{ item.spec.label|default:item.spec.name }}</h3>
+        {% include item.template with value=item.value preview=item.preview %}
+    </div>
+{% endfor %}
+
+<p><a href="{% url 'tool_run' job.tool_id %}">Paleisti dar kartą</a> · <a href="{% url 'history' %}">Istorija</a></p>
+{% endblock %}

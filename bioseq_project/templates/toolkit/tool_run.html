@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ tool.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{{ tool.name }}</h2>
+    <p>{{ tool.description }}</p>
+    <p class="muted">
+        Tipas: <code>{{ tool.type }}</code> ·
+        {% if tool.type == "command" %}Komanda: <code>{{ tool.command|join:" " }}</code>{% else %}Funkcija: <code>{{ tool.entry_point }}</code>{% endif %}
+        · versija {{ tool.version }}
+    </p>
+</div>
+
+<div class="form-card">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+        <button type="submit" class="primary-button">Paleisti</button>
+    </form>
+    {% if tool.dataset_inputs %}
+        <p class="muted">Reikiamo formato duomenų nėra? <a href="{% url 'dataset_upload' %}">Įkelkite sekas</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}

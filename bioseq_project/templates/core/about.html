@@ -1,41 +1,37 @@
 {% extends 'base.html' %}
 
-{% block title %}Apie sistemą{% endblock %}
+{% block title %}Apie{% endblock %}
 
 {% block content %}
 <div class="page-header">
     <h2>Apie projektą</h2>
     <p>
-        Tai kursinio darbo projektas — bioinformatinė žiniatinklio sistema biologinių sekų
-        analizei ir globaliam lygiavimui, sukurta naudojant Django karkasą.
+        Kursinio darbo projektas (VU MIF, bioinformatika). Tikslas – modulinė žiniatinklio
+        platforma, kurioje bioinformatikos įrankiai prijungiami aprašu, nekeičiant branduolio.
+        Etalonas – <a href="https://galaxyproject.org">Galaxy</a>.
     </p>
 </div>
 
 <div class="result-box">
-    <h3>Projekto tikslas</h3>
-    <p>
-        Sukurti internetinę sistemą, kurioje būtų galima <strong>validuoti</strong> sekas,
-        atlikti <strong>bazinę analizę</strong> ir vykdyti <strong>Needleman–Wunsch</strong>
-        globalų lygiavimą su score matricos ir traceback vizualizacija.
-    </p>
-</div>
-
-<div class="result-box">
-    <h3>Framework architektūra</h3>
+    <h3>Architektūra</h3>
     <ul>
-        <li><strong>sequences/modules.py</strong> — modulių registras (pavadinimas, tipas, entry_point, I/O formatas)</li>
-        <li><strong>sequences/module_runner.py</strong> — bendras paleidimo adapteris (<code>run_module</code>)</li>
-        <li><strong>sequences/views.py</strong> — užklausos apdorojimas ir rezultatų atvaizdavimas</li>
-        <li><strong>sequences/utils.py</strong> — basic analysis modulis (Python)</li>
-        <li><strong>alignment/algorithms.py</strong> — NW modulis (Python)</li>
+        <li><strong>tools/&lt;id&gt;/tool.yaml</strong> – įrankio aprašas: įvestys, išvestys, paleidimo būdas</li>
+        <li><strong>toolkit/</strong> – karkaso branduolys: registras, formų generavimas, runner'is, užduotys</li>
+        <li><strong>datasets/</strong> – duomenų rinkiniai ir užduočių istorija (Dataset, Job)</li>
+        <li><strong>structures/</strong> – AlphaFold DB klientas ir sava struktūrų bazė</li>
+        <li><strong>sequences/, alignment/</strong> – algoritmai (validacija, NW, profilis)</li>
     </ul>
-    <p>
-        Runner palaiko <code>type: python</code> ir <code>type: command</code> — todėl
-        galima integruoti ir išorines programas (C, shell), nepriklausomai nuo kalbos.
-    </p>
 </div>
 
-<div class="result-box home-cta-box">
-    <a href="{% url 'sequence_input' %}" class="primary-button">Eiti į sekų analizę</a>
+<div class="result-box">
+    <h3>Ryšys su Galaxy</h3>
+    <table class="data-table">
+        <tr><th>Galaxy</th><th>BioSeq</th></tr>
+        <tr><td>Tool XML wrapper</td><td>tool.yaml</td></tr>
+        <tr><td>Datatypes</td><td>toolkit/formats.py</td></tr>
+        <tr><td>History / Datasets</td><td>Dataset, Job modeliai</td></tr>
+        <tr><td>Job handlers</td><td>django.tasks (Django 6)</td></tr>
+        <tr><td>Workflows</td><td>kol kas rankiniu būdu (kitas žingsnis)</td></tr>
+    </table>
 </div>
 {% endblock %}

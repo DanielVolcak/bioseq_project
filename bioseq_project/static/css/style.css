@@ -293,3 +293,57 @@ hr {
     margin-top: 0.75rem;
 }
 
+
+/* ---------- v2: įrankiai, duomenys, struktūros ---------- */
+
+.site-header h1 a { color: white; text-decoration: none; }
+.muted { color: #64748b; font-size: 0.92em; }
+
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat { background: white; border-radius: 10px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); color: #475569; }
+.stat span { display: block; font-size: 1.6em; font-weight: bold; color: #1e3a8a; }
+
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.tool-card { display: block; background: white; border-radius: 10px; padding: 16px; color: inherit;
+             text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid transparent; }
+.tool-card:hover { border-color: #2563eb; }
+.tool-card p { margin: 8px 0; color: #475569; }
+
+.badge { display: inline-block; background: #e0e7ff; color: #3730a3; border-radius: 999px;
+         padding: 1px 9px; font-size: 0.8em; margin-left: 4px; }
+.status { padding: 2px 10px; border-radius: 999px; font-size: 0.85em; font-weight: bold; }
+.status-queued { background: #e2e8f0; color: #334155; }
+.status-running { background: #fef3c7; color: #92400e; }
+.status-done { background: #dcfce7; color: #166534; }
+.status-error { background: #fee2e2; color: #991b1b; }
+.error-box { border-left: 4px solid #dc2626; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.93em; }
+.data-table th, .data-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
+.data-table th { background: #f1f5f9; }
+
+.primary-button.small { padding: 6px 12px; font-size: 0.9em; display: inline-block; margin: 2px 4px 2px 0; }
+
+.alignment-block { font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.35;
+                   overflow-x: auto; background: #f8fafc; padding: 10px; border-radius: 6px; }
+
+/* Liekanų spalvos (supaprastinta Clustal schema) */
+.r-A, .r-I, .r-L, .r-M, .r-F, .r-W, .r-V { color: #1d4ed8; }   /* hidrofobinės */
+.r-K, .r-R { color: #dc2626; }                                 /* teigiamos */
+.r-D, .r-E { color: #9333ea; }                                 /* neigiamos */
+.r-N, .r-Q, .r-S, .r-T { color: #16a34a; }                     /* polinės */
+.r-C { color: #db2777; } .r-G { color: #ea580c; } .r-P { color: #ca8a04; }
+.r-H, .r-Y { color: #0891b2; }
+
+.profile-bars { display: flex; align-items: flex-end; height: 120px; overflow-x: auto; gap: 1px;
+                border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; }
+.profile-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+               min-width: 11px; height: 100%; }
+.profile-bar { width: 9px; background: #2563eb; border-radius: 2px 2px 0 0; }
+.profile-col span { font-family: monospace; font-size: 10px; }
+
+.mol-viewer { width: 100%; height: 420px; position: relative; border-radius: 8px; background: #f8fafc; }
+.plddt-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.85em; margin-top: 8px; }
+.plddt-legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; border-radius: 2px; }
+.plddt-legend .c1::before { background: #0053d6; } .plddt-legend .c2::before { background: #65cbf3; }
+.plddt-legend .c3::before { background: #ffdb13; } .plddt-legend .c4::before { background: #ff7d45; }

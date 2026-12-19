@@ -1,0 +1,17 @@
+{% load toolkit_extras %}
+{% if value.too_large %}
+    <p class="warning-text">Matrica per didelė atvaizduoti (rodoma, kai sekos ne ilgesnės nei 30).</p>
+{% else %}
+<div class="matrix-wrapper">
+    <table class="score-matrix">
+        {% for row in value.rows %}{% with i=forloop.counter0 %}
+            <tr>
+                {% for cell in row %}{% is_highlighted value.highlight i forloop.counter0 as hl %}
+                    <td class="{% if hl %}traceback-cell{% endif %}">{{ cell }}</td>
+                {% endfor %}
+            </tr>
+        {% endwith %}{% endfor %}
+    </table>
+</div>
+<p class="muted">Paryškintas traceback kelias.</p>
+{% endif %}

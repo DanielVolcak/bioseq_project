@@ -1,0 +1,5 @@
+{% include "structures/_viewer.html" with file_url=value.file_url viewer_id="viewer-job" %}
+<p>
+    <a href="{% url 'structure_detail' value.uniprot_id %}">{{ value.entry_id }}</a>
+    {% if value.experimental_pdb_ids %}· eksperimentinės struktūros PDB: {{ value.experimental_pdb_ids|join:", " }}{% endif %}
+</p>
