@@ -1,0 +1,40 @@
+flowchart TB
+    U([Naudotojas / naršyklė])
+
+    subgraph WEB["Žiniatinklio sluoksnis"]
+        V[toolkit/views.py<br/>vienas view visiems įrankiams]
+        DV[datasets/views.py<br/>įkėlimas, istorija]
+    end
+
+    subgraph CORE["Karkaso branduolys (toolkit)"]
+        REG[registry.py<br/>tool.yaml nuskaitymas]
+        F[forms.py<br/>forma iš aprašo]
+        T[tasks.py<br/>Job per django.tasks]
+        R[runner.py<br/>python / command]
+    end
+
+    Y[(tools/*/tool.yaml)]
+    DB[(SQLite: Dataset, Job,<br/>Structure + failai diske)]
+
+    subgraph EXEC["Įrankiai"]
+        P[Python funkcijos<br/>NW, profilis, analizė]
+        C[Išorinės programos<br/>MAFFT, hmmbuild, hmmsearch]
+        S[structures/services.py<br/>AlphaFold + sava DB]
+    end
+
+    subgraph EXT["Nuotoliniai servisai (REST)"]
+        AF[[AlphaFold DB]]
+        PE[[PDBe]]
+        UP[[UniProt]]
+    end
+
+    U --> V & DV
+    Y --> REG
+    V --> REG & F & T
+    T --> R
+    R --> P & C & S
+    T --> DB
+    S --> DB
+    DV --> DB
+    S --> AF & PE
+    DV --> UP

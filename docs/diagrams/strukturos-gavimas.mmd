@@ -1,0 +1,11 @@
+flowchart TD
+    A[UniProt numeris] --> B{Yra savoje DB?}
+    B -- taip --> C[Grąžinti iš DB<br/>StructureLookup from_cache=true]
+    B -- ne --> D[AlphaFold DB API<br/>/api/prediction/ID]
+    D -->|404| E[Klaida: struktūros nėra]
+    D --> F[Atsisiųsti PDB failą]
+    F --> G[Vidutinis pLDDT<br/>iš B-faktoriaus]
+    G --> H[PDBe: eksperimentinės<br/>struktūros]
+    H --> I[Išsaugoti Structure<br/>from_cache=false]
+    C --> J[3D peržiūra 3Dmol.js]
+    I --> J

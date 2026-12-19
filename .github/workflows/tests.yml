@@ -1,0 +1,23 @@
+name: testai
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: MAFFT ir HMMER
+        run: sudo apt-get update && sudo apt-get install -y mafft hmmer
+      - name: Priklausomybės
+        run: pip install -r bioseq_project/requirements.txt ruff
+      - name: Ruff
+        run: ruff check bioseq_project
+      - name: Testai
+        working-directory: bioseq_project
+        run: python manage.py test tests --verbosity=2

@@ -1,0 +1,33 @@
+erDiagram
+    JOB ||--o{ DATASET : "sukuria (outputs)"
+    JOB }o--o{ DATASET : "naudoja (inputs)"
+    STRUCTURE ||--o{ STRUCTURE_LOOKUP : "užklausos"
+
+    JOB {
+        string tool_id
+        string tool_version
+        json params
+        json result
+        string status
+        datetime started
+        datetime finished
+    }
+    DATASET {
+        string name
+        string format
+        file file
+        string source
+        int n_records
+    }
+    STRUCTURE {
+        string uniprot_id
+        string entry_id
+        float mean_plddt
+        json experimental_pdb_ids
+        file file
+    }
+    STRUCTURE_LOOKUP {
+        string uniprot_id
+        bool from_cache
+        datetime created
+    }

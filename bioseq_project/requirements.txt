@@ -2,3 +2,11 @@
 # Testuota su: Python 3.13, Django 6.0.5
 
 Django==6.0.5
+biopython==1.89
+PyYAML==6.0.3
+requests==2.34.2
+
+# Išorinės programos (ne pip): MAFFT ir HMMER
+#   Linux/WSL:  sudo apt install mafft hmmer
+#   macOS:      brew install mafft hmmer
+#   Windows:    naudokite WSL arba Docker (žr. README)

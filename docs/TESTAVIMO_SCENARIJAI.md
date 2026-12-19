@@ -109,3 +109,20 @@ make test        # visi 8+ scenarijų testai
 make test-nw     # scenarijai 1–2 (NW)
 make check       # Django sistemos patikra
 ```
+
+---
+
+# v2 scenarijai (įskiepių architektūra, MSA, HMM, AlphaFold)
+
+| Nr. | Scenarijus | Veiksmai | Laukiamas rezultatas | Automatinis testas |
+| --- | --- | --- | --- | --- |
+| 9 | Įrankių aprašai | Paleisti sistemą | Visi `tools/*/tool.yaml` nuskaityti, kataloge 8 įrankiai | `test_registry` |
+| 10 | Klaidingas aprašas | `tool.yaml` be `entry_point` | Aiški `ToolConfigError` klaida | `test_registry` |
+| 11 | FASTA įkėlimas | Įkelti 5 sekų FASTA | Dataset su 5 įrašais, pasiūlytas MAFFT | `test_datasets` |
+| 12 | Neteisinga seka | DNR tipui įvesti `ACGU` | Formos klaida, Job nesukuriamas | `test_forms`, `test_jobs` |
+| 13 | Netinkamas formatas | hmmbuild pateikti FASTA vietoj lygiavimo | Formos klaida | `test_pipeline` |
+| 14 | Visa grandinė | FASTA → MAFFT → profilis → hmmbuild → hmmsearch | Šeimos nariai rasti, atsitiktinės sekos – ne | `test_pipeline` |
+| 15 | Nėra programos | Paleisti command įrankį be MAFFT | Job būsena „Klaida“ su paaiškinimu | `test_runner` |
+| 16 | Struktūra iš AlphaFold DB | UniProt P69905 | Struktūra išsaugota, pLDDT apskaičiuotas | `test_structures` |
+| 17 | Pakartotinė užklausa | Tas pats P69905 antrą kartą | Imama iš savos DB, išorinis API nekviečiamas | `test_structures` |
+| 18 | Nežinomas baltymas | AlphaFold DB grąžina 404 | Job klaida, DB nepakinta | `test_structures` |
