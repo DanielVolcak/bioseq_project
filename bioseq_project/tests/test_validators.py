@@ -40,3 +40,27 @@ class SequenceTypeValidationTests(SimpleTestCase):
 
     def test_dna_type_rejects_invalid_sequence(self):
         self.assertFalse(validate_sequence_by_type("ATCX", "DNA"))
+
+
+class FastaHeaderTests(SimpleTestCase):
+    """Scenarijus: įklijuota FASTA seka su antrašte."""
+
+    def test_clean_sequence_removes_fasta_header(self):
+        raw = ">sp|P69905|HBA_HUMAN Hemoglobin\nMVLSPAD\nKTNVKAA"
+        self.assertEqual(clean_sequence(raw), "MVLSPADKTNVKAA")
+
+
+class IupacTests(SimpleTestCase):
+    """Scenarijus: dviprasmiški IUPAC simboliai (N, X)."""
+
+    def test_n_rejected_by_default(self):
+        self.assertFalse(validate_sequence_by_type("ACGN", "DNA"))
+
+    def test_n_accepted_with_iupac(self):
+        self.assertTrue(validate_sequence_by_type("ACGN", "DNA", allow_iupac=True))
+
+    def test_rna_and_protein(self):
+        self.assertTrue(validate_sequence_by_type("ACGU", "RNA"))
+        self.assertFalse(validate_sequence_by_type("ACGT", "RNA"))
+        self.assertTrue(validate_sequence_by_type("MVLSPADK", "PROTEIN"))
+        self.assertFalse(validate_sequence_by_type("MVLJ", "PROTEIN"))
