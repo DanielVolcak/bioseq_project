@@ -1,0 +1,19 @@
+<div id="{{ viewer_id }}" class="mol-viewer" data-pdb-url="{{ file_url }}"></div>
+<div class="plddt-legend">
+    <span class="c1">≥ 90 labai aukštas</span><span class="c2">70–90 aukštas</span><span class="c3">50–70 žemas</span><span class="c4">&lt; 50 labai žemas</span>
+</div>
+<script>
+// 3Dmol.js: spalvinama pagal pLDDT (B-faktoriaus stulpelis), kaip AlphaFold DB
+(function () {
+    const element = document.getElementById("{{ viewer_id }}");
+    if (!window.$3Dmol || !element) return;
+    fetch(element.dataset.pdbUrl).then(r => r.text()).then(pdb => {
+        const viewer = $3Dmol.createViewer(element, { backgroundColor: "white" });
+        viewer.addModel(pdb, "pdb");
+        viewer.setStyle({}, { cartoon: { colorfunc: atom =>
+            atom.b >= 90 ? "#0053d6" : atom.b >= 70 ? "#65cbf3" : atom.b >= 50 ? "#ffdb13" : "#ff7d45" } });
+        viewer.zoomTo();
+        viewer.render();
+    });
+})();
+</script>

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ structure.uniprot_id }}{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{{ structure.uniprot_id }} · {{ structure.description }}</h2>
+    <p>
+        {{ structure.get_source_display }} · {{ structure.entry_id }} (v{{ structure.model_version }})
+        · vidutinis pLDDT: <strong>{{ structure.mean_plddt }}</strong> ({{ structure.confidence_label }})
+    </p>
+    <p class="muted">Išsaugota savoje DB {{ structure.fetched_at|date:"Y-m-d H:i" }}</p>
+</div>
+
+<div class="result-box">
+    {% include "structures/_viewer.html" with file_url=structure.file.url viewer_id="viewer-detail" %}
+</div>
+
+<div class="result-box">
+    <h3>Eksperimentinės struktūros (PDB)</h3>
+    {% if structure.experimental_pdb_ids %}
+        <p>
+            {% for pdb_id in structure.experimental_pdb_ids %}
+                <a href="https://www.rcsb.org/structure/{{ pdb_id }}">{{ pdb_id|upper }}</a>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+        <p class="muted">Eksperimentiškai patvirtinta struktūra patikimesnė už prognozę – verta su ja palyginti.</p>
+    {% else %}
+        <p class="muted">Eksperimentinių struktūrų nerasta – turima tik AlphaFold prognozė.</p>
+    {% endif %}
+</div>
+{% endblock %}
