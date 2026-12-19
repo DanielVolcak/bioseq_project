@@ -153,8 +153,16 @@ def get_tool(tool_id):
     return load_tools().get(tool_id)
 
 
+# Kategorijos rodomos analizės eigos tvarka; nežinomos – gale
+CATEGORY_ORDER = ["Sekų analizė", "Lygiavimas", "Profiliai ir HMM", "Struktūros"]
+
+
 def tools_by_category():
     groups = {}
     for tool in load_tools().values():
         groups.setdefault(tool.category, []).append(tool)
-    return groups
+
+    def order(category):
+        return CATEGORY_ORDER.index(category) if category in CATEGORY_ORDER else len(CATEGORY_ORDER)
+
+    return {category: groups[category] for category in sorted(groups, key=order)}

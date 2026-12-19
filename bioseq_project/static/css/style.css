@@ -325,7 +325,8 @@ hr {
 .primary-button.small { padding: 6px 12px; font-size: 0.9em; display: inline-block; margin: 2px 4px 2px 0; }
 
 .alignment-block { font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.35;
-                   overflow-x: auto; background: #f8fafc; padding: 10px; border-radius: 6px; }
+                   overflow-x: auto; background: #f8fafc; color: #1f2937; padding: 10px; border-radius: 6px; }
+.result-box .sequence-block { word-break: break-all; white-space: normal; }
 
 /* Liekanų spalvos (supaprastinta Clustal schema) */
 .r-A, .r-I, .r-L, .r-M, .r-F, .r-W, .r-V { color: #1d4ed8; }   /* hidrofobinės */

@@ -2,10 +2,6 @@
 
 {% block title %}{{ structure.uniprot_id }}{% endblock %}
 
-{% block head %}
-<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js"></script>
-{% endblock %}
-
 {% block content %}
 <div class="page-header">
     <h2>{{ structure.uniprot_id }} · {{ structure.description }}</h2>
