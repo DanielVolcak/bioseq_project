@@ -1,0 +1,27 @@
+id: hmmsearch
+name: Paieška su profiliniu HMM (hmmsearch)
+version: "3"
+category: Profiliai ir HMM
+description: Sekų rinkinyje ieškoma sekų, atitinkančių profilinį HMM. Rezultatai rikiuojami pagal E reikšmę.
+type: command
+command: [hmmsearch, --noali, -E, "{evalue}", --tblout, "{out:hits}", "{hmm}", "{sequences}"]
+
+inputs:
+  - name: hmm
+    type: dataset
+    format: hmm
+    label: Profilinis HMM
+  - name: sequences
+    type: dataset
+    format: fasta
+    label: Sekos, kuriose ieškoti
+  - name: evalue
+    type: float
+    label: E reikšmės riba
+    default: 10
+
+outputs:
+  - name: hits
+    type: dataset
+    format: hmmer_tblout
+    label: hmmsearch rezultatai
