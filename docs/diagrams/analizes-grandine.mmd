@@ -1,0 +1,8 @@
+flowchart LR
+    A[(FASTA<br/>įkėlimas / UniProt)] -->|fasta| M[MAFFT]
+    M -->|alignment| P[Lygiavimo profilis]
+    M -->|alignment| HB[hmmbuild]
+    HB -->|hmm| HS[hmmsearch]
+    A2[(Kitas FASTA<br/>rinkinys)] -->|fasta| HS
+    HS -->|hmmer_tblout| RES[Rasti homologai]
+    RES -.UniProt ID.-> AF[AlphaFold DB<br/>struktūra]

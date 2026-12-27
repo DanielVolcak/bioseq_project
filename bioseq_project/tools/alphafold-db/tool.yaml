@@ -1,0 +1,27 @@
+id: alphafold-db
+name: Baltymo struktūra (AlphaFold DB)
+version: "1.0"
+category: Struktūros
+description: >
+  Prognozuota 3D struktūra pagal UniProt numerį. Pirmiausia ieškoma savoje
+  struktūrų bazėje, tik po to kreipiamasi į AlphaFold DB API.
+type: python
+entry_point: structures.services.alphafold_tool
+
+inputs:
+  - name: uniprot_id
+    type: text
+    label: UniProt numeris
+    help: pvz. P69905 (žmogaus hemoglobino alfa grandinė)
+    pattern: "^[A-Za-z0-9]{6,10}$"
+
+outputs:
+  - name: structure
+    type: structure
+    label: 3D struktūra
+  - name: mean_plddt
+    type: number
+    label: Vidutinis pLDDT
+  - name: source
+    type: text
+    label: Šaltinis

@@ -1,0 +1,24 @@
+id: hmmbuild
+name: Profilinio HMM sudarymas (hmmbuild)
+version: "3"
+category: Profiliai ir HMM
+description: Iš daugybinio lygiavimo sudaromas profilinis paslėptasis Markovo modelis (HMMER3).
+type: command
+command: [hmmbuild, --informat, afa, -n, "{name}", "{out:hmm}", "{alignment}"]
+
+inputs:
+  - name: alignment
+    type: dataset
+    format: alignment
+    label: Daugybinis lygiavimas
+  - name: name
+    type: text
+    label: Modelio pavadinimas
+    default: mano_seima
+    pattern: "^[A-Za-z0-9_-]+$"
+
+outputs:
+  - name: hmm
+    type: dataset
+    format: hmm
+    label: Profilinis HMM

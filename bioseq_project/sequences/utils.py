@@ -31,7 +31,8 @@ def get_gc_content(seq):
     return round((count / len(seq)) * 100, 2)
 
 
-def analyze_sequence(seq, sequence_type):
+def analyze_sequence(sequence, sequence_type):
+    seq = sequence
     analysis = {
         'length': get_sequence_length(seq),
         'frequencies': get_symbol_frequencies(seq),

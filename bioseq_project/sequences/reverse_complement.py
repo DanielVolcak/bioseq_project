@@ -1,5 +1,5 @@
 def reverse_complement(sequence):
-    complement = { 
+    complement = {
         "A" : "T",
         "T" : "A",
         "C" : "G",
@@ -8,4 +8,4 @@ def reverse_complement(sequence):
     return {
         "reverse_complement" : "".join(complement[base] for base in reversed(sequence)
         )
-    }  
+    }

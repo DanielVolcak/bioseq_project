@@ -1,169 +1,124 @@
 # BioSeq Project
 
-Bioinformatinis **modulių integravimo karkasas** (framework), sukurtas naudojant Django. Sistema priima naudotojo užklausą, validuoja biologines sekas, per modulių registrą ir vykdymo sluoksnį paleidžia analizės modulius bei pateikia rezultatus vieningoje naudotojo sąsajoje.
+Modulinė bioinformatinė žiniatinklio platforma, sukurta su Django. Bioinformatikos įrankiai
+prijungiami **YAML aprašu** (panašiai kaip [Galaxy](https://galaxyproject.org) XML wrapper'iai):
+karkasas pats sugeneruoja formą, patikrina įvestį, paleidžia įrankį, išsaugo rezultatą
+istorijoje ir jį atvaizduoja. Naujam įrankiui branduolio keisti nereikia.
 
 ---
 
 # Funkcijos
 
-* Modulių registras su formalia specifikacija (`type`, `entry_point`, įvesties ir išvesties formatai).
-* Vieningas modulių paleidimas per `run_module(slug, payload)`.
-* Palaikomi **Python** moduliai.
-* Paruošta **išorinių programų** integracija (`command` tipas – C, Shell ir kt.).
-* DNR, RNR ir baltymų sekų validacija.
-* Integruoti analizės moduliai:
+* **Įrankių aprašai** `tools/<id>/tool.yaml`: įvestys, išvestys, paleidimo būdas.
+* Du įrankių tipai: **python** (funkcija) ir **command** (išorinė programa, pvz. MAFFT, HMMER).
+* **Duomenų rinkiniai su formatais** (fasta, alignment, hmm, ...) – įrankiai priima tik tinkamo
+  formato duomenis, todėl juos galima jungti į grandinę.
+* **Istorija**: kiekvienas paleidimas (Job) ir rezultatas (Dataset) išsaugomas.
+* FASTA įkėlimas ir **importas iš UniProt** pagal accession numerius.
+* **AlphaFold DB** integracija su **sava struktūrų baze**: kartą gauta struktūra kitą kartą imama
+  iš savos DB, o ne iš išorinio serviso.
+* Užduotys vykdomos per **Django 6 užduočių sistemą** (`django.tasks`).
 
-  * **Basic Sequence Analysis** – sekos ilgis, simbolių dažniai, GC procentas.
-  * **Needleman–Wunsch Alignment** – globalus sekų lygiavimas, balų matrica ir traceback kelias.
+Integruoti įrankiai:
+
+| Kategorija | Įrankis | Tipas |
+| --- | --- | --- |
+| Sekų analizė | Bazinė analizė (ilgis, dažniai, GC %) | python |
+| Sekų analizė | Atvirkštinė komplementari seka | python |
+| Lygiavimas | Needleman–Wunsch | python |
+| Lygiavimas | Daugybinis lygiavimas (MAFFT) | command |
+| Profiliai ir HMM | Lygiavimo profilis (konsensusas, entropija) | python |
+| Profiliai ir HMM | hmmbuild, hmmsearch (HMMER3) | command |
+| Struktūros | AlphaFold DB + sava struktūrų DB | python |
 
 ---
 
 # Architektūra
 
-```text
-Užklausa (sequence_input view)
-        ↓
-Validacija + vieningas payload
-        ↓
-run_module()
-(module_runner.py)
-        ↓
-Modulių registras
-(modules.py)
-        ↓
-Python arba Command modulis
-        ↓
-Rezultatai → UI
+```mermaid
+flowchart TB
+    U([Naudotojas]) --> V[toolkit/views.py<br/>vienas view visiems įrankiams]
+    Y[(tools/*/tool.yaml)] --> REG[registry.py]
+    V --> REG & F[forms.py<br/>forma iš aprašo] & T[tasks.py<br/>Job]
+    T --> R[runner.py]
+    R -->|python| P[Python funkcijos]
+    R -->|command| C[MAFFT, HMMER]
+    R -->|python| S[structures/services.py]
+    S --> AF[[AlphaFold DB API]]
+    T & S --> DB[(SQLite + failai)]
+```
+
+Daugiau diagramų (duomenų modelis, įrankio vykdymas, struktūros gavimas): [docs/ARCHITEKTURA.md](docs/ARCHITEKTURA.md).
+
+Pavyzdinė analizės grandinė:
+
+```mermaid
+flowchart LR
+    A[(FASTA / UniProt)] -->|fasta| M[MAFFT]
+    M -->|alignment| P[Profilis]
+    M -->|alignment| HB[hmmbuild]
+    HB -->|hmm| HS[hmmsearch]
+    HS -->|rasti homologai| AF[AlphaFold DB]
 ```
 
 ---
 
 # Naudota aplinka
 
-| Komponentas       | Versija         |
-| ----------------- | --------------- |
-| Python            | 3.12 ir +     |
-| Django            | 6.0.x           |
-| Duomenų bazė      | SQLite          |
-| Testavimo sistema | Django unittest |
-| Virtuali aplinka  | venv            |
-
-Visos priklausomybės aprašytos `requirements.txt` faile.
-
----
-
-# Reikalavimai
-
-Prieš paleidžiant projektą reikia turėti:
-
-* Python 3.12 arba naujesnę versiją
-* Git
-
-Python versiją galima patikrinti:
-
-```bash
-python3 --version
-```
+| Komponentas | Versija |
+| --- | --- |
+| Python | 3.12+ |
+| Django | 6.0.x |
+| Biopython | 1.89 |
+| Duomenų bazė | SQLite |
+| MAFFT / HMMER | 7.x / 3.x (išorinės programos) |
+| Testai | Django unittest, GitHub Actions |
 
 ---
 
 # Diegimas ir paleidimas
 
-## Linux / macOS
-
-Klonuokite repozitoriją:
+## Linux / macOS / WSL
 
 ```bash
 git clone <repo-url>
 cd first-assigment
-```
 
-Suteikite vykdymo teises skriptams:
-
-```bash
-chmod +x setup.sh run.sh
-```
-
-Paleiskite paruošimo skriptą:
-
-```bash
+sudo apt install mafft hmmer      # macOS: brew install mafft hmmer
 ./setup.sh
-```
-
-Skriptas automatiškai:
-
-* patikrina Python versiją;
-* sukuria virtualią aplinką;
-* įdiegia visas priklausomybes;
-* įdiegia Django;
-* paleidžia duomenų bazės migracijas;
-* atlieka Django sistemos patikrą.
-
-Paleiskite serverį:
-
-```bash
 ./run.sh
 ```
 
-Sistema bus pasiekiama adresu:
+Demonstraciniai duomenys (globinai iš UniProt):
 
-```text
-http://127.0.0.1:8000/
+```bash
+make load-demo
 ```
 
----
+Sistema pasiekiama adresu http://127.0.0.1:8000/
 
 ## Windows
 
-Projektas buvo kuriamas ir testuojamas Linux/macOS aplinkoje.
+MAFFT ir HMMER Windows aplinkoje tiesiogiai neveikia, todėl rekomenduojama:
 
-Windows naudotojams rekomenduojama naudoti **WSL (Windows Subsystem for Linux)**.
+* **WSL** – https://learn.microsoft.com/en-us/windows/wsl/install, toliau kaip Linux; arba
+* **Docker** – `docker compose up --build`, tada http://localhost:8000/
 
-WSL diegimo instrukcija:
-
-https://learn.microsoft.com/en-us/windows/wsl/install
-
-Įdiegus WSL, vykdykite tas pačias Linux instrukcijas.
+Be MAFFT ir HMMER veikia visi Python įrankiai, o command tipo įrankiai parodo aiškią klaidą.
 
 ---
 
 # Testai
 
-Visi testai:
-
 ```bash
-make test
+make test        # visi testai
+make test-nw     # tik Needleman–Wunsch
+make lint        # ruff kodo patikra
 ```
 
-Needleman–Wunsch modulio testai:
-
-```bash
-make test-nw
-```
-
-Django sistemos patikra:
-
-```bash
-make check
-```
-
-Laikinų failų išvalymas:
-
-```bash
-make clean
-```
-
-Be Makefile:
-
-```bash
-python manage.py test tests --verbosity=2
-```
-
-Formalūs testavimo scenarijai pateikti:
-
-```text
-docs/TESTAVIMO_SCENARIJAI.md
-```
+Integracinis testas (`tests/test_pipeline.py`) paleidžia tikrus MAFFT ir HMMER visai grandinei;
+jei programos neįdiegtos, jis praleidžiamas. AlphaFold DB testuose tinklas nenaudojamas (mock).
+Testai automatiškai paleidžiami GitHub Actions kiekvieno `push` metu.
 
 ---
 
@@ -171,100 +126,71 @@ docs/TESTAVIMO_SCENARIJAI.md
 
 ```text
 first-assigment/
-├── setup.sh
-├── run.sh
-├── setup.bat
-├── run.bat
-├── Makefile
-├── README.md
+├── Dockerfile, compose.yaml       # paleidimas su MAFFT ir HMMER
+├── .github/workflows/tests.yml    # CI
 ├── docs/
-│   ├── SISTEMOS_ARCHITEKTURA.md
-│   └── TESTAVIMO_SCENARIJAI.md
+│   ├── ARCHITEKTURA.md            # diagramos
+│   ├── diagrams/*.mmd             # Mermaid šaltiniai
+│   └── figures/*.png              # diagramos darbui (Overleaf)
 └── bioseq_project/
-    ├── manage.py
-    ├── requirements.txt
-    ├── tests/
-    ├── config/
-    ├── core/
-    ├── sequences/
-    │   ├── modules.py
-    │   ├── module_runner.py
-    │   ├── validators.py
-    │   ├── forms.py
-    │   ├── views.py
-    │   └── utils.py
-    ├── alignment/
-    │   └── algorithms.py
-    ├── tools/
-    ├── static/
-    └── templates/
+    ├── tools/<id>/tool.yaml       # įrankių aprašai
+    ├── toolkit/                   # branduolys: registras, formos, runner, užduotys
+    ├── datasets/                  # Dataset, Job, įkėlimas, istorija, UniProt
+    ├── structures/                # AlphaFold DB klientas, sava struktūrų DB
+    ├── sequences/                 # validacija, bazinė analizė
+    ├── alignment/                 # Needleman–Wunsch, profilis
+    ├── core/                      # pagrindinis puslapis
+    ├── templates/, static/
+    └── tests/
 ```
 
 ---
 
 # Sistemos puslapiai
 
-| URL                 | Aprašymas                    |
-| ------------------- | ---------------------------- |
-| `/`                 | Pagrindinis puslapis         |
-| `/modules/`         | Integruotų modulių katalogas |
-| `/sequences/input/` | Sekų analizės forma          |
-| `/about/`           | Informacija apie projektą    |
+| URL | Aprašymas |
+| --- | --- |
+| `/tools/` | Įrankių katalogas (iš tool.yaml) |
+| `/tools/<id>/` | Įrankio forma ir paleidimas |
+| `/tools/jobs/<id>/` | Užduoties rezultatai |
+| `/data/upload/` | FASTA įkėlimas, importas iš UniProt |
+| `/data/` | Istorija: duomenų rinkiniai ir užduotys |
+| `/structures/` | Sava struktūrų DB ir statistika |
 
 ---
 
-# Naujo modulio pridėjimas
+# Naujo įrankio pridėjimas
 
-## Python modulis
+Užtenka sukurti aplanką `bioseq_project/tools/<id>/` su `tool.yaml`. Branduolio keisti nereikia.
 
-1. Sukurkite funkciją, kuri vykdys analizę.
-2. Užregistruokite modulį `sequences/modules.py`.
+**Išorinė programa** (pvz. Clustal Omega):
 
-Pavyzdys:
+```yaml
+id: clustalo
+name: Daugybinis lygiavimas (Clustal Omega)
+category: Lygiavimas
+type: command
+command: [clustalo, -i, "{sequences}", -o, "{out:alignment}", --outfmt=fa]
 
-```python
-{
-    "name": "Mano modulis",
-    "slug": "mano-modulis",
-    "type": "python",
-    "entry_point": "alignment.algorithms.mano_funkcija",
-    "input_format": ["sequence_1", "sequence_2"],
-    "output_format": ["rezultatas"],
-    "enabled": True,
-}
+inputs:
+  - name: sequences
+    type: dataset
+    format: fasta
+    label: Sekos
+
+outputs:
+  - name: alignment
+    type: dataset
+    format: alignment
+    label: Clustal Omega lygiavimas
 ```
 
-3. Paleiskite modulį:
+`{vardas}` pakeičiamas parametro reikšme arba įvesties failo keliu, `{out:vardas}` – išvesties
+failo keliu. Programa paleidžiama be shell, todėl naudotojo įvestis negali tapti komanda.
 
-```python
-run_module("mano-modulis", payload)
-```
+**Python funkcija:** `type: python`, `entry_point: paketas.modulis.funkcija`. Funkcija gauna
+įvestis kaip keyword argumentus ir grąžina žodyną, kurio raktai sutampa su `outputs` vardais.
 
-## Išorinė programa
-
-1. Sukurkite vykdomą failą kataloge:
-
-```text
-bioseq_project/tools/
-```
-
-2. Programa turi priimti JSON failo kelią kaip argumentą.
-3. Rezultatą turi grąžinti JSON formatu į `stdout`.
-4. Modulių registre naudokite:
-
-```python
-"type": "command"
-```
-
----
-
-# Technologijos
-
-* Python 3
-* Django 6
-* HTML
-* CSS
-* SQLite
-* Modulinė architektūra
-
----
+Įvesčių tipai: `sequence`, `text`, `integer`, `float`, `choice`, `boolean`, `dataset`.
+Išvesčių tipai: `number`, `text`, `sequence`, `table`, `pairwise_alignment`, `matrix`,
+`profile`, `structure`, `dataset`.

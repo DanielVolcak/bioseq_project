@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Įrankiai{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Įrankiai</h2>
+    <p>
+        Sąrašas sudaromas automatiškai iš <code>tools/*/tool.yaml</code> aprašų.
+        Naujam įrankiui užtenka sukurti naują aplanką su aprašu.
+    </p>
+</div>
+
+{% for category, tools in groups.items %}
+    <h3>{{ category }}</h3>
+    <div class="tool-grid">
+        {% for tool in tools %}
+            <a class="tool-card" href="{% url 'tool_run' tool.id %}">
+                <strong>{{ tool.name }}</strong>
+                <span class="badge">{{ tool.type }}</span>
+                <p>{{ tool.description }}</p>
+                <small>
+                    Įvestys: {% for i in tool.inputs %}{{ i.name }}{% if i.type == "dataset" %} [{{ i.format }}]{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}
+                </small>
+            </a>
+        {% endfor %}
+    </div>
+{% endfor %}
+{% endblock %}

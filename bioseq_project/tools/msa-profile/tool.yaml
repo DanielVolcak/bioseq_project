@@ -1,0 +1,23 @@
+id: msa-profile
+name: Lygiavimo profilis
+version: "1.0"
+category: Profiliai ir HMM
+description: >
+  Iš daugybinio lygiavimo apskaičiuojama konsensuso seka, kiekvienos pozicijos
+  dažniai ir konservatyvumas (pagal Šenono entropiją).
+type: python
+entry_point: alignment.profile.build_profile
+
+inputs:
+  - name: alignment
+    type: dataset
+    format: alignment
+    label: Daugybinis lygiavimas
+
+outputs:
+  - name: consensus
+    type: sequence
+    label: Konsensuso seka
+  - name: profile
+    type: profile
+    label: Konservatyvumas pagal poziciją

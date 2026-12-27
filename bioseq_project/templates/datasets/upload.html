@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Įkelti duomenis{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Įkelti duomenis</h2>
+    <p>Sekos išsaugomos kaip duomenų rinkinys (FASTA) ir gali būti naudojamos įrankiuose.</p>
+</div>
+
+<div class="results-grid">
+    <div class="form-card">
+        <h3>FASTA failas arba tekstas</h3>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ upload_form.non_field_errors }}
+            {{ upload_form.as_p }}
+            <button type="submit" name="upload" class="primary-button">Įkelti</button>
+        </form>
+    </div>
+
+    <div class="form-card">
+        <h3>Importuoti iš UniProt</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ import_form.non_field_errors }}
+            {{ import_form.as_p }}
+            <button type="submit" name="import" class="primary-button">Importuoti</button>
+        </form>
+        <p class="muted">Pavyzdys (globinai): P69905 P68871 P02144 P01942 P02070 P69891</p>
+    </div>
+</div>
+{% endblock %}

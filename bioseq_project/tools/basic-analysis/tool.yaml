@@ -1,0 +1,29 @@
+id: basic-analysis
+name: Bazinė sekos analizė
+version: "1.0"
+category: Sekų analizė
+description: Sekos ilgis, simbolių dažniai ir GC procentas.
+type: python
+entry_point: sequences.utils.analyze_sequence
+
+inputs:
+  - name: sequence_type
+    type: choice
+    label: Sekos tipas
+    options: [DNA, RNA, PROTEIN]
+    default: DNA
+  - name: sequence
+    type: sequence
+    label: Seka
+    alphabet: $sequence_type
+
+outputs:
+  - name: length
+    type: number
+    label: Ilgis
+  - name: gc_content
+    type: number
+    label: GC procentas
+  - name: frequencies
+    type: table
+    label: Simbolių dažniai

@@ -1,0 +1,22 @@
+id: mafft
+name: Daugybinis lygiavimas (MAFFT)
+version: "7"
+category: Lygiavimas
+description: >
+  Kelių sekų daugybinis lygiavimas su MAFFT (Katoh ir Standley, 2013).
+  --auto pats parenka strategiją pagal sekų kiekį ir ilgį.
+type: command
+command: [mafft, --auto, --quiet, "{sequences}"]
+stdout_to: alignment
+
+inputs:
+  - name: sequences
+    type: dataset
+    format: fasta
+    label: Sekos (FASTA)
+
+outputs:
+  - name: alignment
+    type: dataset
+    format: alignment
+    label: MAFFT lygiavimas

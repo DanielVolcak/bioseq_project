@@ -1,0 +1,48 @@
+id: needleman-wunsch
+name: Needleman–Wunsch globalus lygiavimas
+version: "1.0"
+category: Lygiavimas
+description: Dviejų sekų globalus lygiavimas dinaminiu programavimu.
+type: python
+entry_point: alignment.algorithms.needleman_wunsch
+
+inputs:
+  - name: sequence_type
+    type: choice
+    label: Sekos tipas
+    options: [DNA, RNA, PROTEIN]
+    default: DNA
+    internal: true   # tik validacijai, funkcijai neperduodama
+  - name: sequence_1
+    type: sequence
+    label: Pirmoji seka
+    alphabet: $sequence_type
+  - name: sequence_2
+    type: sequence
+    label: Antroji seka
+    alphabet: $sequence_type
+  - name: match
+    type: integer
+    label: Sutapimo balas
+    default: 1
+  - name: mismatch
+    type: integer
+    label: Nesutapimo bauda
+    default: -1
+  - name: gap
+    type: integer
+    label: Tarpo bauda
+    default: -2
+
+outputs:
+  - name: alignment_score
+    type: number
+    label: Lygiavimo balas
+  - name: alignment
+    type: pairwise_alignment
+    label: Lygiavimas
+    keys: [aligned_seq1, aligned_seq2]
+  - name: score_matrix
+    type: matrix
+    label: Balų matrica
+    highlight: traceback_path

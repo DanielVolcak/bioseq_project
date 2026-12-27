@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Istorija{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Istorija</h2>
+    <p>Visi įkelti ir įrankių sukurti duomenų rinkiniai bei paleistos užduotys.</p>
+</div>
+
+<div class="result-box">
+    <h3>Duomenų rinkiniai</h3>
+    <table class="data-table">
+        <tr><th>#</th><th>Pavadinimas</th><th>Formatas</th><th>Įrašų</th><th>Šaltinis</th><th>Data</th></tr>
+        {% for d in datasets %}
+            <tr>
+                <td>{{ d.pk }}</td>
+                <td><a href="{{ d.get_absolute_url }}">{{ d.name }}</a></td>
+                <td><span class="badge">{{ d.format }}</span></td>
+                <td>{{ d.n_records|default:"–" }}</td>
+                <td>{% if d.created_by_job %}<a href="{{ d.created_by_job.get_absolute_url }}">{{ d.created_by_job.tool_id }}</a>{% else %}{{ d.get_source_display }}{% endif %}</td>
+                <td>{{ d.created|date:"m-d H:i" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6">Dar nėra duomenų. <a href="{% url 'dataset_upload' %}">Įkelkite sekas</a>.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="result-box">
+    <h3>Užduotys</h3>
+    <table class="data-table">
+        <tr><th>#</th><th>Įrankis</th><th>Būsena</th><th>Data</th></tr>
+        {% for j in jobs %}
+            <tr>
+                <td><a href="{{ j.get_absolute_url }}">{{ j.pk }}</a></td>
+                <td>{{ j.tool_id }}</td>
+                <td><span class="status status-{{ j.status }}">{{ j.get_status_display }}</span></td>
+                <td>{{ j.created|date:"m-d H:i" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Užduočių dar nėra.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

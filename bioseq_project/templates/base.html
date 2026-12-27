@@ -4,25 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}BioSeq Project{% endblock %}</title>
+    <title>{% block title %}BioSeq{% endblock %} · BioSeq</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block head %}{% endblock %}
 </head>
 <body>
     <header class="site-header">
         <div class="container">
-            <h1>BioSeq Project</h1>
+            <h1><a href="{% url 'home' %}">BioSeq</a></h1>
             <nav class="navbar">
-                <a href="{% url 'home' %}">Pagrindinis</a>
-                <a href="{% url 'modules' %}">Moduliai</a>
-                <a href="{% url 'about' %}">Apie projektą</a>
-                <a href="{% url 'sequence_input' %}">Nauja analizė</a>
+                <a href="{% url 'tool_list' %}">Įrankiai</a>
+                <a href="{% url 'dataset_upload' %}">Įkelti duomenis</a>
+                <a href="{% url 'history' %}">Istorija</a>
+                <a href="{% url 'structure_list' %}">Struktūros</a>
+                <a href="{% url 'about' %}">Apie</a>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        {% block content %}
-        {% endblock %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="result-box success-box">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
     </main>
 </body>
 </html>

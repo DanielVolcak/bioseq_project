@@ -1,18 +1,18 @@
 from django.shortcuts import render
 
-from sequences.modules import list_enabled_modules
+from datasets.models import Dataset, Job
+from structures.models import Structure
+from toolkit.registry import load_tools
 
 
 def home(request):
-    return render(request, 'core/home.html')
+    return render(request, "core/home.html", {
+        "tool_count": len(load_tools()),
+        "dataset_count": Dataset.objects.count(),
+        "job_count": Job.objects.count(),
+        "structure_count": Structure.objects.count(),
+    })
 
 
 def about(request):
-    return render(request, 'core/about.html')
-
-
-def modules_view(request):
-    """Rodo integruotų modulių katalogą (formalus modulio aprašas)."""
-    return render(request, 'core/modules.html', {
-        'modules': list_enabled_modules(),
-    })
+    return render(request, "core/about.html")

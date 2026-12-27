@@ -4,144 +4,35 @@
 
 {% block content %}
 <div class="page-header">
-    <h2>Bioinformatinis modulių integravimo karkasas</h2>
+    <h2>Modulinė bioinformatinė platforma</h2>
     <p>
-        <strong>BioSeq Project</strong> — tai ne vienas algoritmas, o <strong>framework</strong>,
-        skirtas bioinformatinių analizės modulių integracijai. Sistema priima naudotojo užklausą,
-        validuoja duomenis, per <strong>modulių registrą</strong> ir <strong>runner</strong> sluoksnį
-        perduoda informaciją pasirinktam moduliui, paleidžia jį ir parodo rezultatą vienoje sąsajoje.
+        Įrankiai prijungiami <strong>YAML aprašu</strong> (panašiai kaip Galaxy wrapper'iai):
+        karkasas pats sugeneruoja formą, patikrina įvestį, paleidžia įrankį ir parodo rezultatą.
+        Įrankis gali būti Python funkcija arba išorinė programa (MAFFT, HMMER).
     </p>
     <p>
-        Moduliai gali būti realizuoti <strong>Python</strong> arba kaip <strong>išorinės programos</strong>
-        (C, shell ir kt.) — karkasas priklauso ne nuo kalbos, o nuo modulio specifikacijos registre.
-    </p>
-    <p>
-        <a href="{% url 'modules' %}">Peržiūrėti modulių katalogą</a> ·
-        <a href="{% url 'sequence_input' %}" class="primary-button">Paleisti analizę</a>
+        <a href="{% url 'dataset_upload' %}" class="primary-button">Įkelti sekas</a>
+        <a href="{% url 'tool_list' %}">arba peržiūrėti įrankius</a>
     </p>
 </div>
 
+<div class="stat-row">
+    <div class="stat"><span>{{ tool_count }}</span>įrankių</div>
+    <div class="stat"><span>{{ dataset_count }}</span>duomenų rinkinių</div>
+    <div class="stat"><span>{{ job_count }}</span>užduočių</div>
+    <div class="stat"><span>{{ structure_count }}</span>struktūrų savoje DB</div>
+</div>
+
 <div class="result-box">
-    <h3>Kaip veikia karkasas?</h3>
+    <h3>Pavyzdinė analizės grandinė</h3>
     <ol class="home-steps">
-        <li><strong>Užklausa</strong> — naudotojas pateikia sekas ir parametrus per bendrą įvesties puslapį.</li>
-        <li><strong>Validacija</strong> — karkasas patikrina duomenis prieš modulių paleidimą.</li>
-        <li><strong>Payload</strong> — suformuojamas vieningas duomenų paketas (<code>run_module</code>).</li>
-        <li><strong>Registras</strong> — <code>modules.py</code> nurodo modulio tipą, entry point ir I/O formatą.</li>
-        <li><strong>Runner</strong> — <code>module_runner.py</code> paleidžia modulį (<code>python</code> arba <code>command</code>).</li>
-        <li><strong>Rezultatas</strong> — modulio atsakymas atvaizduojamas vienoje vartotojo sąsajoje.</li>
+        <li><strong>Sekos</strong> – įkeliamas FASTA failas arba importuojama iš UniProt (pvz. globinai: P69905 P68871 P02144).</li>
+        <li><strong>MAFFT</strong> – daugybinis lygiavimas.</li>
+        <li><strong>Profilis</strong> – konsensusas ir konservatyvumas kiekvienoje pozicijoje.</li>
+        <li><strong>hmmbuild</strong> – profilinis HMM iš lygiavimo.</li>
+        <li><strong>hmmsearch</strong> – panašių sekų paieška kitame rinkinyje.</li>
+        <li><strong>AlphaFold DB</strong> – rasto baltymo 3D struktūra (kaupiama savoje DB).</li>
     </ol>
-</div>
-
-<div class="results-grid">
-    <div class="result-box">
-        <h3>Šiuo metu integruoti moduliai</h3>
-        <ul>
-            <li>
-                <strong>Basic Sequence Analysis</strong> (<code>python</code>) —
-                sekos ilgis, simbolių dažniai, GC % (DNR/RNR)
-            </li>
-            <li>
-                <strong>Needleman–Wunsch Alignment</strong> (<code>python</code>) —
-                globalus sekų lygiavimas, score matrica, traceback
-            </li>
-        </ul>
-        <p>
-            NW čia yra <em>vienas iš modulių</em>, o ne visa sistema. Nauji algoritmai
-            pridedami registre be view perrašymo.
-        </p>
-    </div>
-
-    <div class="result-box">
-        <h3>Ką galite atlikti dabar?</h3>
-        <ul>
-            <li>Įvesti dvi sekas ir pasirinkti tipą (DNR / RNR / baltymas)</li>
-            <li>Automatiškai išvalyti ir patikrinti simbolius</li>
-            <li>Paleisti bazinę analizę per integruotą modulį</li>
-            <li>Paleisti Needleman–Wunsch lygiavimą su pasirenkamais balais</li>
-            <li>Peržiūrėti modulių katalogą su tipu, entry point ir I/O formatu</li>
-        </ul>
-    </div>
-</div>
-
-<div class="result-box">
-    <h3>Išorinių modulių palaikymas</h3>
-    <p>
-        Runner sluoksnis palaiko <code>type: command</code> — tai reiškia, kad modulis gali būti
-        atskira vykdoma programa (pvz. C kompiliatoriaus sukurtas binary ar shell skriptas).
-        Programa gauna JSON failą su įvestimi ir grąžina JSON rezultatą į stdout.
-    </p>
-    <p class="home-note">
-        <strong>Demonstracijai šiuo metu aktyvūs Python moduliai.</strong>
-        Architektūra paruošta ir išoriniams algoritmams — juos pakanka užregistruoti
-        <code>modules.py</code> ir pateikti vykdomą failą.
-    </p>
-</div>
-
-<div class="result-box">
-    <h3>Needleman–Wunsch modulis — trumpai</h3>
-    <p>
-        Vienas integruotų modulių — globalus sekų lygiavimas dinaminio programavimo principu.
-        Algoritmas 1970 m. pasiūlė Saulis Needleman ir Christianas Wunschas.
-    </p>
-
-    <div class="results-grid">
-        <div class="result-box home-step-box">
-            <h4>1. Score matrica</h4>
-            <p>Sudaroma lentelė pagal abi sekas; kiekviename langelyje saugomas geriausias balas.</p>
-        </div>
-        <div class="result-box home-step-box">
-            <h4>2. Užpildymas</h4>
-            <p>Renkama didžiausia reikšmė iš diagonal / up / left krypčių (match, mismatch, gap).</p>
-        </div>
-        <div class="result-box home-step-box">
-            <h4>3. Traceback</h4>
-            <p>Atkuriamos sulygiuotos sekos su simboliais <code>-</code>, kur reikia tarpų.</p>
-        </div>
-    </div>
-</div>
-
-<div class="result-box">
-    <h3>Kaip naudotis (3 žingsniai)</h3>
-    <ol class="home-steps">
-        <li>Eikite į <strong>„Nauja analizė“</strong> ir įveskite dvi sekas.</li>
-        <li>Pasirinkite sekos tipą ir scoring parametrus.</li>
-        <li>Pateikite formą — karkasas paleis integruotus modulius ir parodys rezultatus.</li>
-    </ol>
-    <p class="warning-text home-limit-note">
-        Pilna score matrica rodoma, kai abi sekos ne ilgesnės nei 30 simbolių.
-        Ilgesnėms sekoms vis tiek skaičiuojamas lygiavimas ir galutinis balas.
-    </p>
-</div>
-
-<div class="results-grid">
-    <div class="result-box">
-        <h3>Technologijos</h3>
-        <ul>
-            <li>Python, Django — karkaso logika ir UI</li>
-            <li><code>sequences/modules.py</code> — modulių registras</li>
-            <li><code>sequences/module_runner.py</code> — modulių paleidimo adapteris</li>
-            <li><code>sequences/utils.py</code>, <code>alignment/algorithms.py</code> — modulių implementacijos</li>
-            <li>HTML/CSS — rezultatų atvaizdavimas</li>
-        </ul>
-    </div>
-
-    <div class="result-box">
-        <h3>Ateities kryptys</h3>
-        <ul>
-            <li>Papildomi moduliai (Smith–Waterman, FASTA analizė ir kt.)</li>
-            <li>Išorinių C/shell programų integracija per <code>command</code> tipą</li>
-            <li>Rezultatų saugojimas duomenų bazėje ir analizės istorija</li>
-        </ul>
-    </div>
-</div>
-
-<div class="result-box home-cta-box">
-    <h3>Pradėkite analizę</h3>
-    <p>
-        Pateikite sekas per framework įvesties puslapį — karkasas validuos duomenis,
-        paleis integruotus modulius ir parodys rezultatus naršyklėje.
-    </p>
-    <a href="{% url 'sequence_input' %}" class="primary-button">Eiti į analizės paleidimą</a>
+    <p class="home-note">Kiekvieno žingsnio rezultatas išsaugomas istorijoje ir gali būti kito žingsnio įvestis.</p>
 </div>
 {% endblock %}

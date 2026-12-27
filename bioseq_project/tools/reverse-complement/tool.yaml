@@ -1,0 +1,18 @@
+id: reverse-complement
+name: Atvirkštinė komplementari seka
+version: "1.0"
+category: Sekų analizė
+description: DNR sekos atvirkštinė komplementari seka.
+type: python
+entry_point: sequences.reverse_complement.reverse_complement
+
+inputs:
+  - name: sequence
+    type: sequence
+    label: DNR seka
+    alphabet: DNA
+
+outputs:
+  - name: reverse_complement
+    type: sequence
+    label: Atvirkštinė komplementari seka

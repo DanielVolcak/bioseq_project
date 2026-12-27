@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Struktūros{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Sava struktūrų bazė</h2>
+    <p>
+        Kiekviena iš AlphaFold DB gauta struktūra išsaugoma lokaliai. Pakartotinė užklausa
+        aptarnaujama iš savos DB, todėl išorinis servisas kviečiamas rečiau.
+    </p>
+    <p><a href="{% url 'tool_run' 'alphafold-db' %}" class="primary-button">Gauti struktūrą</a></p>
+</div>
+
+<div class="stat-row">
+    <div class="stat"><span>{{ stats.stored }}</span>struktūrų DB</div>
+    <div class="stat"><span>{{ stats.total }}</span>užklausų</div>
+    <div class="stat"><span>{{ stats.from_cache }}</span>iš savos DB</div>
+    <div class="stat"><span>{{ stats.cache_percent }} %</span>be išorinio serviso</div>
+</div>
+
+<div class="result-box">
+    <table class="data-table">
+        <tr><th>UniProt</th><th>Aprašas</th><th>pLDDT</th><th>PDB</th><th>Gauta</th></tr>
+        {% for s in structures %}
+            <tr>
+                <td><a href="{{ s.get_absolute_url }}">{{ s.uniprot_id }}</a></td>
+                <td>{{ s.description|truncatechars:50 }}</td>
+                <td>{{ s.mean_plddt }}</td>
+                <td>{{ s.experimental_pdb_ids|length }}</td>
+                <td>{{ s.fetched_at|date:"Y-m-d" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Struktūrų dar nėra.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

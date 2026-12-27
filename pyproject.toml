@@ -1,0 +1,12 @@
+# Tik įrankių nustatymai (projektas paleidžiamas per manage.py)
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B904"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "core", "sequences", "alignment", "toolkit", "datasets", "structures", "tests"]
